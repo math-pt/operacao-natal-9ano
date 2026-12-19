@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operação Natal: Escape Room Matemático</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fredoka para títulos festivos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          colors: {
+            natal: {
+              red: '#B91C1C',
+              redDark: '#7F1D1D',
+              green: '#14532D',
+              greenMid: '#166534',
+              gold: '#D97706',
+              goldLight: '#FBBF24',
+              ice: '#E0F2FE',
+              iceDark: '#0369A1',
+              cream: '#FFFBEB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tipografia matemática limpa */
+    .math-font {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.15em;
+    }
+    .radicand {
+      border-top: 1.5px solid currentColor;
+      padding-left: 2px;
+      padding-right: 3px;
+      display: inline-block;
+      line-height: 1.1;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px;
+    }
+    .frac > span:last-child {
+      padding: 0 3px;
+    }
+
+    /* Estilos específicos para Modo com Apoio Guiado (DL n.º 54/2018) */
+    body.support-mode {
+      letter-spacing: 0.015em;
+    }
+    body.support-mode .challenge-panel p,
+    body.support-mode .challenge-panel label,
+    body.support-mode .challenge-panel span {
+      line-height: 1.65;
+    }
+    body.support-mode .dl54-scaffold {
+      display: block !important;
+    }
+
+    /* Estilos de Impressão para o Cartão de Síntese Formativa */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-report, #printable-report * {
+        visibility: visible;
+      }
+      #printable-report {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: 2px solid #1E293B !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Neve animada suave em fundo */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Animação de abanar o cadeado */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-3deg); }
+      40% { transform: translateX(10px) rotate(3deg); }
+      60% { transform: translateX(-8px) rotate(-2deg); }
+      80% { transform: translateX(8px) rotate(2deg); }
+    }
+    .animate-shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Animação de brilho suave */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.85); }
+    }
+    .glow-gold {
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    /* Esconder setas padrão dos inputs numéricos */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 via-natal-green to-slate-900 text-slate-800 min-h-screen relative overflow-x-hidden selection:bg-amber-200 selection:text-natal-redDark">
+
+  <!-- Elemento de áudio MP3 com carregamento seguro (nunca bloqueia o jogo) -->
+  <audio id="bg-mp3" preload="none" loop playsinline></audio>
+
+  <!-- Canvas de Neve Suave -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Canvas de Confettis para a Vitória -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- Contentor Principal -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- CABEÇALHO FESTIVO -->
+    <header class="bg-gradient-to-r from-natal-redDark via-natal-red to-natal-redDark text-white rounded-3xl shadow-2xl border-2 border-amber-400/50 p-5 sm:p-7 mb-6 relative overflow-hidden">
+      <!-- Decoração de fundo SVG -->
+      <svg class="absolute -right-8 -bottom-8 w-48 h-48 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+        <polygon points="50,5 20,40 35,40 15,65 32,65 10,90 90,90 68,65 85,65 65,40 80,40"/>
+        <rect x="44" y="90" width="12" height="10"/>
+      </svg>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 relative z-10">
+        <!-- Título e Narrativa -->
+        <div class="flex items-start gap-4">
+          <!-- Ícone Árvore de Natal SVG -->
+          <div class="bg-white/15 backdrop-blur-sm p-3 rounded-2xl border border-amber-300/40 shrink-0 hidden sm:flex items-center justify-center">
+            <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+              <polygon points="32,4 28,13 18,13 26,19 23,28 32,22 41,28 38,19 46,13 36,13" fill="#FBBF24"/>
+              <polygon points="32,16 14,36 24,36 10,52 54,52 40,36 50,36" fill="#15803D"/>
+              <rect x="27" y="52" width="10" height="9" rx="1" fill="#78350F"/>
+              <circle cx="26" cy="32" r="2.5" fill="#EF4444"/>
+              <circle cx="38" cy="44" r="2.5" fill="#38BDF8"/>
+              <circle cx="22" cy="46" r="2.5" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-amber-300/30 mb-2">
+              <span>🎄 Missão Matemática • 3.º Ciclo</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white drop-shadow">
+              OPERAÇÃO NATAL: ESCAPE ROOM MATEMÁTICO
+            </h1>
+            <p class="text-red-100 text-sm sm:text-base mt-1.5 max-w-2xl leading-relaxed">
+              O Grinch trancou os presentes! Resolve os 4 desafios passo a passo, regista o teu raciocínio e descobre o código de 4 dígitos para salvar o Natal.
+            </p>
+            
+            <!-- Seletor de Diferenciação Pedagógica (Decreto-Lei n.º 54/2018) -->
+            <div class="mt-3 inline-flex flex-wrap items-center gap-2 bg-black/25 px-3 py-1.5 rounded-2xl border border-white/20">
+              <span class="text-xs font-semibold text-amber-200 flex items-center gap-1">
+                <span>🧭</span> Medidas de Suporte (DL n.º 54/2018):
+              </span>
+              <div class="inline-flex rounded-xl bg-black/30 p-0.5" role="group" aria-label="Modo de Apoio à Aprendizagem">
+                <button type="button" id="mode-standard-btn" onclick="setSupportMode(false)" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-white text-natal-redDark shadow">
+                  Modo Padrão
+                </button>
+                <button type="button" id="mode-guided-btn" onclick="setSupportMode(true)" class="px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white">
+                  Modo com Apoio Guiado
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de Equipa, Cronómetro, Áudio e Progresso -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 bg-black/25 backdrop-blur-md p-4 rounded-2xl border border-white/15 shrink-0">
+          <!-- Nome da Equipa / Aluno -->
+          <div class="flex items-center gap-2">
+            <label for="team-name" class="text-xs font-semibold text-amber-200 whitespace-nowrap">Equipa / Aluno:</label>
+            <input 
+              type="text" 
+              id="team-name" 
+              placeholder="Escreve o teu nome..." 
+              class="bg-white/15 text-white placeholder-red-200/70 text-sm px-3 py-1.5 rounded-xl border border-white/25 focus:outline-none focus:border-amber-300 w-full sm:w-44"
+            />
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1 border-t border-white/10">
+            <!-- Cronómetro -->
+            <div class="flex items-center gap-2">
+              <button id="timer-toggle" onclick="toggleTimer()" title="Pausar/Retomar cronómetro" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition text-amber-300">
+                <svg id="timer-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </button>
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-red-200">Tempo</div>
+                <div id="timer-display" class="font-mono font-bold text-base text-white">00:00</div>
+              </div>
+            </div>
+
+            <!-- Controlo de Áudio -->
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="audio-toggle-btn" onclick="toggleAudio()" title="Ligar/Desligar efeitos sonoros" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-amber-200 transition flex items-center gap-1">
+                <span id="audio-icon">🔇</span>
+                <span id="audio-label">Som</span>
+              </button>
+              <button type="button" id="music-toggle-btn" onclick="toggleMusic()" title="Ligar/Desligar música de fundo (MP3 ou reserva)" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-red-100 transition flex items-center gap-1">
+                <span>🎵</span>
+                <span id="music-source-badge" class="hidden sm:inline text-[10px] opacity-90">MP3</span>
+              </button>
+            </div>
+
+            <!-- Indicador dos 4 Dígitos Descobertos -->
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-amber-200 text-right mb-1">Código</div>
+              <div class="flex items-center gap-1.5" id="header-digits">
+                <span id="hd-1" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+                <span id="hd-2" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+                <span id="hd-3" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+                <span id="hd-4" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVEGAÇÃO POR ABAS DOS DESAFIOS E CADEADO -->
+    <nav aria-label="Navegação dos Desafios" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+      <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white text-natal-red border-2 border-amber-400">
+        <span class="w-6 h-6 rounded-full bg-natal-red text-white text-xs flex items-center justify-center font-bold" id="badge-1">1</span>
+        <span class="truncate">Presentes</span>
+      </button>
+
+      <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent">
+        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold" id="badge-2">2</span>
+        <span class="truncate">Estrada Gelo</span>
+      </button>
+
+      <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent">
+        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold" id="badge-3">3</span>
+        <span class="truncate">Trenó</span>
+      </button>
+
+      <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent">
+        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold" id="badge-4">4</span>
+        <span class="truncate">Oficina Elfos</span>
+      </button>
+
+      <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-md bg-amber-400 hover:bg-amber-300 text-slate-900 border-2 border-amber-200">
+        <span>🔐</span>
+        <span>Cadeado Final</span>
+      </button>
+    </nav>
+
+    <!-- ÁREA DE CONTEÚDO DOS DESAFIOS -->
+    <main>
+
+      <!-- ========================================================= -->
+      <!-- DESAFIO 1: OS PRESENTES MISTERIOSOS                       -->
+      <!-- ========================================================= -->
+      <section id="panel-1" class="challenge-panel bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-amber-200/80 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-natal-red bg-red-50 px-3 py-1 rounded-full border border-red-200">Desafio 1 • Números Racionais e Irracionais</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">🎁 Os Presentes Misteriosos</h2>
+          </div>
+          <button onclick="toggleHint(1)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+            <span>💡</span> Pista Pedagógica
+          </button>
+        </div>
+
+        <!-- Apoio Visual DL 54/2018 (Visível no Modo com Apoio Guiado) -->
+        <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
+          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
+            <span>📘</span> Lembrete de Apoio (Números Reais):
+          </div>
+          <ul class="list-disc ml-5 space-y-1">
+            <li><strong>Números Racionais (<span class="math-font">&#8474;</span>):</strong> números inteiros (ex.: &minus;4), frações, dízimas finitas (ex.: 2,5), dízimas infinitas periódicas (ex.: 0,(3)) e raízes quadradas exatas de quadrados perfeitos (ex.: <span class="math-font">&radic;<span class="radicand">25</span> = 5</span>).</li>
+            <li><strong>Números Irracionais:</strong> dízimas infinitas não periódicas, como <span class="math-font">&pi;</span> e raízes quadradas de números naturais que não são quadrados perfeitos (ex.: <span class="math-font">&radic;<span class="radicand">3</span></span>).</li>
+          </ul>
+        </div>
+
+        <!-- Pista Desafio 1 -->
+        <div id="hint-1" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
+          <strong>Pista dos Elfos:</strong> Verifica cada raiz quadrada: procura quais números têm raiz quadrada exata (<span class="math-font">5<sup>2</sup> = 25</span>). As restantes raízes quadradas (<span class="math-font">&radic;<span class="radicand">3</span></span>, <span class="math-font">&radic;<span class="radicand">12</span></span>, <span class="math-font">&radic;<span class="radicand">45</span></span>) e <span class="math-font">&pi;</span> não podem ser escritas como fração de números inteiros.
+        </div>
+
+        <p class="text-slate-700 text-base mb-5 bg-sky-50/80 border border-sky-200 p-4 rounded-2xl">
+          <strong>Etapa 1 — Seleção:</strong> O Grinch baralhou as etiquetas! Clica apenas nos presentes com <strong>números irracionais</strong> para os carregar no trenó. Se clicares num racional por engano, recebe feedback imediato para compreenderes porquê.
+        </p>
+
+        <!-- Grelha Interativa de 9 Presentes -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto mb-4" id="gifts-grid"></div>
+
+        <!-- Feedback Formativo Instantâneo ao Clicar nos Presentes -->
+        <div id="gift-live-feedback" class="hidden max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border transition-all"></div>
+
+        <!-- Etapa 2 — Registo Guiado do Raciocínio -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 sm:p-5 mb-5">
+          <div class="font-bold text-slate-800 text-sm sm:text-base mb-3">
+            Etapa 2 — Registo do Raciocínio (Justifica porque ficaram de fora):
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-1.5">
+              <label for="just-1a" class="font-semibold text-slate-700">
+                1. Porque é que <span class="math-font font-bold">&radic;<span class="radicand">25</span></span> é um número racional?
+              </label>
+              <select id="just-1a" class="p-2 rounded-lg border border-slate-300 bg-slate-50 focus:border-natal-red focus:outline-none">
+                <option value="">Seleciona a justificação...</option>
+                <option value="ok">Porque 25 é quadrado perfeito e √25 = 5 (número inteiro/racional).</option>
+                <option value="err1">Porque todas as raízes quadradas são números racionais.</option>
+                <option value="err2">Porque 25 é um número ímpar.</option>
+              </select>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-1.5">
+              <label for="just-1b" class="font-semibold text-slate-700">
+                2. Porque é que <span class="math-font font-bold">0,(3)</span> é um número racional?
+              </label>
+              <select id="just-1b" class="p-2 rounded-lg border border-slate-300 bg-slate-50 focus:border-natal-red focus:outline-none">
+                <option value="">Seleciona a justificação...</option>
+                <option value="err1">Porque tem infinitas casas decimais diferentes.</option>
+                <option value="ok">Porque é uma dízima infinita periódica (equivalente à fração 1/3).</option>
+                <option value="err2">Porque começa por zero.</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Etapa 3 — Contador visual do Trenó e Resposta Final -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🛷</span>
+            <div>
+              <div class="text-xs font-semibold uppercase text-slate-500">Presentes carregados no trenó</div>
+              <div class="text-lg font-bold text-natal-green"><span id="selected-gifts-count">0</span> presente(s) selecionado(s)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 w-full sm:w-auto">
+            <label for="ans-1" class="text-sm font-bold text-slate-700">Etapa 3 — Quantos são irracionais? (1.º Dígito):</label>
+            <input type="number" id="ans-1" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-slate-300 focus:border-natal-red focus:outline-none bg-white" />
+            <button onclick="checkChallenge1()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
+              Validar Desafio 1
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Desafio 1 -->
+        <div id="feedback-1" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
+
+        <!-- Rodapé de navegação -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+          <button onclick="switchTab(2)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">
+            Próximo Desafio: Estrada de Gelo <span>&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- DESAFIO 2: A ESTRADA DE GELO (INTERVALOS)                 -->
+      <!-- ========================================================= -->
+      <section id="panel-2" class="challenge-panel hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-sky-200 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-800 bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Desafio 2 • Intervalos de Números Reais</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">❄️ A Estrada de Gelo</h2>
+          </div>
+          <button onclick="toggleHint(2)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+            <span>💡</span> Pista Pedagógica
+          </button>
+        </div>
+
+        <!-- Apoio Visual DL 54/2018 -->
+        <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
+          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
+            <span>📘</span> Lembrete de Apoio (Notação Portuguesa de Intervalos):
+          </div>
+          <ul class="list-disc ml-5 space-y-1">
+            <li><strong>Bola fechada (&bull;):</strong> o extremo pertence ao intervalo &rarr; parêntesis voltado para dentro (<span class="font-mono font-bold">[a, b]</span>).</li>
+            <li><strong>Bola aberta (&deg;):</strong> o extremo <u>não</u> pertence ao intervalo &rarr; parêntesis voltado para fora (<span class="font-mono font-bold">]a, b[</span>).</li>
+            <li><strong>Interseção (<span class="math-font">A &cap; B</span>):</strong> valores que pertencem simultaneamente a <span class="math-font">A</span> e a <span class="math-font">B</span>.</li>
+            <li><strong>Reunião (<span class="math-font">A &cup; B</span>):</strong> valores que pertencem a pelo menos um dos conjuntos (<span class="math-font">A</span> ou <span class="math-font">B</span>).</li>
+          </ul>
+        </div>
+
+        <!-- Pista Desafio 2 -->
+        <div id="hint-2" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
+          <strong>Pista da Estrada de Gelo:</strong> Observa as linhas tracejadas verticais na reta numérica:
+          <ul class="list-disc ml-5 mt-1 space-y-1">
+            <li>A zona onde as duas barras (<span class="text-natal-red font-bold">A</span> e <span class="text-sky-700 font-bold">B</span>) se sobrepõem começa em <strong>1 (bola aberta)</strong> e termina em <strong>5 (bola aberta)</strong>.</li>
+            <li>Como 1 e 5 têm bola aberta, não entram na contagem dos números inteiros de <span class="math-font">A &cap; B</span>!</li>
+          </ul>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 mb-6">
+          <p class="text-slate-700 text-base mb-3">
+            <strong>Missão:</strong> A estrada de gelo está dividida em dois troços:
+            <span class="inline-block bg-white px-3 py-1 rounded-lg border border-sky-300 font-bold text-natal-red ml-1 math-font">A = [-2, 5[</span>
+            <span class="mx-1">e</span>
+            <span class="inline-block bg-white px-3 py-1 rounded-lg border border-sky-300 font-bold text-sky-700 math-font">B = ]1, 7]</span>
+          </p>
+
+          <!-- Representação Visual SVG da Reta Numérica -->
+          <div class="bg-white rounded-2xl p-3 sm:p-4 border border-sky-200 shadow-inner overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-500">Representação geométrica na reta real (<span class="text-natal-red font-bold">&bull; fechado</span> | <span class="text-sky-700 font-bold">&deg; aberto</span>):</span>
+              <button onclick="toggleHighlightIntersection()" id="btn-highlight-int" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1 rounded-lg transition">
+                👁️ Destacar A &cap; B na reta
+              </button>
+            </div>
+            <svg viewBox="0 0 660 155" class="w-full min-w-[520px] h-auto select-none" aria-label="Reta numérica com intervalos A e B">
+              <rect id="svg-int-zone" x="230" y="18" width="200" height="92" fill="#10B981" fill-opacity="0" rx="6" class="transition-all duration-300"/>
+              <text id="svg-int-label" x="330" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857" opacity="0">Zona Comum (A ∩ B)</text>
+
+              <line x1="80" y1="35" x2="80" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
+              <line x1="230" y1="68" x2="230" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
+              <line x1="430" y1="35" x2="430" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
+              <line x1="530" y1="68" x2="530" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
+
+              <text x="58" y="40" font-size="14" font-weight="bold" fill="#B91C1C">A</text>
+              <line x1="80" y1="35" x2="430" y2="35" stroke="#B91C1C" stroke-width="5"/>
+              <circle cx="80" cy="35" r="6" fill="#B91C1C" stroke="#B91C1C" stroke-width="2.5"/>
+              <circle cx="430" cy="35" r="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"/>
+
+              <text x="548" y="73" font-size="14" font-weight="bold" fill="#0369A1">B</text>
+              <line x1="230" y1="68" x2="530" y2="68" stroke="#0369A1" stroke-width="5"/>
+              <circle cx="230" cy="68" r="6" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5"/>
+              <circle cx="530" cy="68" r="6" fill="#0369A1" stroke="#0369A1" stroke-width="2.5"/>
+
+              <line x1="15" y1="110" x2="625" y2="110" stroke="#1E293B" stroke-width="2.5"/>
+              <polygon points="625,110 615,105 615,115" fill="#1E293B"/>
+
+              <g font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">
+                <line x1="30" y1="104" x2="30" y2="116" stroke="#1E293B" stroke-width="2"/><text x="30" y="135">-3</text>
+                <line x1="80" y1="104" x2="80" y2="116" stroke="#B91C1C" stroke-width="2.5"/><text x="80" y="135" fill="#B91C1C">-2</text>
+                <line x1="130" y1="104" x2="130" y2="116" stroke="#1E293B" stroke-width="2"/><text x="130" y="135">-1</text>
+                <line x1="180" y1="104" x2="180" y2="116" stroke="#1E293B" stroke-width="2.5"/><text x="180" y="135">0</text>
+                <line x1="230" y1="104" x2="230" y2="116" stroke="#0369A1" stroke-width="2.5"/><text x="230" y="135" fill="#0369A1">1</text>
+                <line x1="280" y1="104" x2="280" y2="116" stroke="#1E293B" stroke-width="2"/><text x="280" y="135">2</text>
+                <line x1="330" y1="104" x2="330" y2="116" stroke="#1E293B" stroke-width="2"/><text x="330" y="135">3</text>
+                <line x1="380" y1="104" x2="380" y2="116" stroke="#1E293B" stroke-width="2"/><text x="380" y="135">4</text>
+                <line x1="430" y1="104" x2="430" y2="116" stroke="#B91C1C" stroke-width="2.5"/><text x="430" y="135" fill="#B91C1C">5</text>
+                <line x1="480" y1="104" x2="480" y2="116" stroke="#1E293B" stroke-width="2"/><text x="480" y="135">6</text>
+                <line x1="530" y1="104" x2="530" y2="116" stroke="#0369A1" stroke-width="2.5"/><text x="530" y="135" fill="#0369A1">7</text>
+                <line x1="580" y1="104" x2="580" y2="116" stroke="#1E293B" stroke-width="2"/><text x="580" y="135">8</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Alíneas Interativas do Desafio 2 -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Etapa 1 — Interseção:</span>
+              <span class="math-font font-bold text-lg text-sky-900 ml-2">A &cap; B =</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="ans-2a-left" aria-label="Parêntesis esquerdo" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
+                <option value="">?</option>
+                <option value="[">[</option>
+                <option value="]">]</option>
+              </select>
+              <input type="text" id="ans-2a-val" placeholder="ex: 1, 5" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-sky-600 focus:outline-none" />
+              <select id="ans-2a-right" aria-label="Parêntesis direito" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
+                <option value="">?</option>
+                <option value="[">[</option>
+                <option value="]">]</option>
+              </select>
+              <span id="status-2a" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Etapa 2 — Reunião:</span>
+              <span class="math-font font-bold text-lg text-sky-900 ml-2">A &cup; B =</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="ans-2b-left" aria-label="Parêntesis esquerdo" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
+                <option value="">?</option>
+                <option value="[">[</option>
+                <option value="]">]</option>
+              </select>
+              <input type="text" id="ans-2b-val" placeholder="ex: -2, 7" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-sky-600 focus:outline-none" />
+              <select id="ans-2b-right" aria-label="Parêntesis direito" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
+                <option value="">?</option>
+                <option value="[">[</option>
+                <option value="]">]</option>
+              </select>
+              <span id="status-2b" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="font-bold text-slate-800 mb-2">Etapa 3 — Seleciona os números inteiros que pertencem a <span class="math-font">A &cap; B</span>:</div>
+            <div class="flex flex-wrap gap-2" id="int-chips-2">
+              <button type="button" onclick="toggleIntChip(1)" id="chip-int-1" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">1</button>
+              <button type="button" onclick="toggleIntChip(2)" id="chip-int-2" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">2</button>
+              <button type="button" onclick="toggleIntChip(3)" id="chip-int-3" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">3</button>
+              <button type="button" onclick="toggleIntChip(4)" id="chip-int-4" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">4</button>
+              <button type="button" onclick="toggleIntChip(5)" id="chip-int-5" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">5</button>
+            </div>
+            <div id="chip-feedback-2" class="hidden mt-2 text-xs font-semibold text-amber-800 bg-amber-100/80 px-3 py-1.5 rounded-lg"></div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Etapa 4 — Quantos números inteiros pertencem a <span class="math-font">A &cap; B</span>?</span>
+              <div class="text-xs font-semibold text-amber-800 mt-0.5">(Este resultado é o 2.º Dígito do cadeado)</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="number" id="ans-2c" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 focus:border-natal-red focus:outline-none bg-white" />
+              <button onclick="checkChallenge2()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
+                Validar Desafio 2
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedback-2" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
+          <button onclick="switchTab(1)" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition">
+            <span>&larr;</span> Desafio Anterior
+          </button>
+          <button onclick="switchTab(3)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">
+            Próximo Desafio: O Trenó <span>&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- DESAFIO 3: O TRENÓ DO PAI NATAL (INEQUAÇÕES)              -->
+      <!-- ========================================================= -->
+      <section id="panel-3" class="challenge-panel hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-red-200 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-natal-red bg-red-50 px-3 py-1 rounded-full border border-red-200">Desafio 3 • Inequações do 1.º Grau</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">🛷 O Trenó do Pai Natal</h2>
+          </div>
+          <button onclick="toggleHint(3)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+            <span>💡</span> Pista Pedagógica
+          </button>
+        </div>
+
+        <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
+          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
+            <span>📘</span> Lembrete de Apoio (Resolução de Inequações):
+          </div>
+          <ul class="list-disc ml-5 space-y-1">
+            <li><strong>1.º Passo:</strong> Multiplica o número fora de parêntesis por todos os termos dentro de parêntesis (<span class="math-font">3 &times; x</span> e <span class="math-font">3 &times; (-2)</span>).</li>
+            <li><strong>2.º Passo:</strong> Passa os termos com <span class="math-font">x</span> para o 1.º membro e os termos independentes para o 2.º membro, trocando-lhes o sinal.</li>
+            <li><strong>3.º Passo:</strong> Como <span class="math-font">x &le; 6</span> inclui o valor 6, no intervalo usa-se parêntesis fechado: <span class="font-mono font-bold">]-&infin;, 6]</span>.</li>
+          </ul>
+        </div>
+
+        <div id="hint-3" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
+          <strong>Pista de Resolução:</strong> Atenção à propriedade distributiva no 1.º membro: <span class="font-mono font-bold">3(x &minus; 2) = 3x &minus; 6</span> (não te esqueças de multiplicar o 3 também pelo &minus;2!).
+        </div>
+
+        <div class="bg-red-50/70 border border-red-200 rounded-2xl p-5 mb-6 text-center">
+          <p class="text-slate-700 text-base mb-3">
+            <strong>Missão:</strong> Resolve a inequação em etapas para determinar a velocidade <span class="math-font font-bold">x</span> necessária para o trenó descolar:
+          </p>
+          <div class="inline-block bg-white px-6 py-3 rounded-2xl border-2 border-natal-red/30 shadow-sm">
+            <span class="math-font text-2xl sm:text-3xl font-bold text-slate-900">3(x &minus; 2) &le; x + 6</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 1 — Desembaraçar parênteses:</span>
+              <div class="text-xs text-slate-500">Completa o 1.º membro após aplicar a propriedade distributiva.</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="ans-3-step1" placeholder="ex: 3x - 6" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <span class="math-font font-bold text-lg">&le; x + 6</span>
+              <span id="status-3-step1" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 2 — Reduzir termos semelhantes:</span>
+              <div class="text-xs text-slate-500">Agrupa os termos com <span class="math-font">x</span> no 1.º membro e os números no 2.º membro.</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="ans-3-step2a" placeholder="ex: 2x" class="w-20 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <span class="math-font font-bold text-lg">&le;</span>
+              <input type="number" id="ans-3-step2b" placeholder="?" class="w-20 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <span id="status-3-step2" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 3 — Condição simplificada:</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="math-font font-bold text-lg">x</span>
+              <select id="ans-3a-op" aria-label="Sinal de desigualdade" class="h-11 px-3 rounded-xl border-2 border-slate-300 font-bold text-lg bg-white focus:border-natal-red focus:outline-none">
+                <option value="">?</option>
+                <option value="<">&lt;</option>
+                <option value="<=">&le;</option>
+                <option value=">">&gt;</option>
+                <option value=">=">&ge;</option>
+              </select>
+              <input type="number" id="ans-3a-num" placeholder="?" class="w-20 h-11 text-center font-mono font-bold text-lg rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <span id="status-3a" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 4 — Conjunto-Solução (intervalo):</span>
+              <div class="mt-1 flex flex-wrap gap-1.5">
+                <button type="button" onclick="insertSymbol('ans-3b', ']-∞, ')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">]-&infin;, </button>
+                <button type="button" onclick="insertSymbol('ans-3b', '+∞[')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">+&infin;[</button>
+                <button type="button" onclick="insertSymbol('ans-3b', ']')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">]</button>
+                <button type="button" onclick="insertSymbol('ans-3b', '[')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">[</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-700">C.S. =</span>
+              <input type="text" id="ans-3b" placeholder="ex: ]-∞, 6]" class="w-36 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <span id="status-3b" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 5 — Qual é o maior número inteiro que verifica a inequação?</span>
+              <div class="text-xs font-semibold text-amber-800 mt-0.5">(Este resultado é o 3.º Dígito do cadeado)</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="number" id="ans-3c" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 focus:border-natal-red focus:outline-none bg-white" />
+              <button onclick="checkChallenge3()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
+                Validar Desafio 3
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedback-3" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
+          <button onclick="switchTab(2)" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition">
+            <span>&larr;</span> Desafio Anterior
+          </button>
+          <button onclick="switchTab(4)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">
+            Próximo Desafio: Oficina dos Elfos <span>&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- DESAFIO 4: A OFICINA DOS ELFOS (POLINÓMIOS)               -->
+      <!-- ========================================================= -->
+      <section id="panel-4" class="challenge-panel hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-emerald-200 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-natal-green bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Desafio 4 • Monómios e Polinómios</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">🧝 A Oficina dos Elfos</h2>
+          </div>
+          <button onclick="toggleHint(4)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+            <span>💡</span> Pista Pedagógica
+          </button>
+        </div>
+
+        <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
+          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
+            <span>📘</span> Lembrete de Apoio (Subtração de Polinómios):
+          </div>
+          <ul class="list-disc ml-5 space-y-1">
+            <li>O sinal menos antes de parêntesis transforma cada termo no seu simétrico: <span class="font-mono font-bold">&minus;(x&sup2; + x &minus; 4) = &minus;x&sup2; &minus; x + 4</span>.</li>
+            <li>Agrupa depois os monómios semelhantes: termos em <span class="math-font">x<sup>2</sup></span>, termos em <span class="math-font">x</span> e termos independentes.</li>
+          </ul>
+        </div>
+
+        <div id="hint-4" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
+          <strong>Pista da Oficina:</strong> Ao calcular <span class="math-font">P(x) &minus; Q(x)</span>, verifica cuidadosamente os sinais de <span class="math-font">&minus;Q(x)</span>: o termo <span class="math-font">+x</span> passa a <span class="math-font">&minus;x</span> e o termo <span class="math-font">&minus;4</span> passa a <span class="math-font">+4</span>.
+        </div>
+
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 mb-6">
+          <p class="text-slate-700 text-base mb-4">
+            <strong>Missão:</strong> Os elfos construíram dois brinquedos, descritos pelos seguintes polinómios:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+            <div class="bg-white p-3.5 rounded-xl border border-emerald-300 text-center shadow-sm">
+              <span class="math-font text-xl font-bold text-slate-900">P(x) = 2x<sup>2</sup> &minus; 3x + 1</span>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-emerald-300 text-center shadow-sm">
+              <span class="math-font text-xl font-bold text-slate-900">Q(x) = x<sup>2</sup> + x &minus; 4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 1 — Escreve o polinómio simétrico <span class="math-font">&minus;Q(x)</span>:</span>
+              <div class="text-xs text-slate-500">Troca os sinais a todos os termos de <span class="math-font">Q(x) = x<sup>2</sup> + x &minus; 4</span>.</div>
+              <div class="mt-1 flex gap-1.5">
+                <button type="button" onclick="insertSymbol('ans-4-step1', 'x²')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x&sup2;</button>
+                <button type="button" onclick="insertSymbol('ans-4-step1', 'x')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="math-font font-bold text-base">&minus;Q(x) =</span>
+              <input type="text" id="ans-4-step1" placeholder="ex: -x² - x + 4" class="w-40 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-green focus:outline-none" />
+              <span id="status-4-step1" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 2 — Calcula <span class="math-font">P(x) &minus; Q(x)</span> na forma reduzida:</span>
+              <div class="mt-1 flex gap-1.5">
+                <button type="button" onclick="insertSymbol('ans-4a', 'x²')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x&sup2;</button>
+                <button type="button" onclick="insertSymbol('ans-4a', 'x')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="ans-4a" placeholder="ex: x² - 4x + 5" class="w-44 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-green focus:outline-none" />
+              <span id="status-4a" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-slate-800">Passo 3 — Qual é a soma dos coeficientes do polinómio obtido?</span>
+              <div class="text-xs font-semibold text-amber-800 mt-0.5">(Este resultado é o 4.º Dígito do cadeado)</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="number" id="ans-4b" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 focus:border-natal-red focus:outline-none bg-white" />
+              <button onclick="checkChallenge4()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
+                Validar Desafio 4
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedback-4" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
+          <button onclick="switchTab(3)" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition">
+            <span>&larr;</span> Desafio Anterior
+          </button>
+          <button onclick="switchTab(5)" class="inline-flex items-center gap-2 text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded-xl shadow transition">
+            Ir para o Cadeado Final 🔐
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECÇÃO 5: CADEADO FINAL DO GRINCH                         -->
+      <!-- ========================================================= -->
+      <section id="panel-5" class="challenge-panel hidden bg-gradient-to-b from-slate-900 to-slate-800 text-white rounded-3xl shadow-2xl border-2 border-amber-400/70 p-6 sm:p-10 text-center">
+        <div id="lock-container" class="max-w-lg mx-auto">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/20 px-4 py-1.5 rounded-full border border-amber-400/40 mb-3">
+            Cofre dos Presentes
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">O Cadeado Mágico do Grinch</h2>
+          <p class="text-slate-300 text-sm sm:text-base mb-8">
+            Introduz os 4 dígitos que descobriste nos desafios para libertar os presentes e salvar o Natal!
+          </p>
+
+          <div class="flex justify-center mb-6">
+            <svg id="padlock-svg" class="w-24 h-24 transition-transform duration-500" viewBox="0 0 80 80" fill="none">
+              <path id="padlock-shackle" d="M24 36V24C24 15.1634 31.1634 8 40 8C48.8366 8 56 15.1634 56 24V36" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round" class="transition-transform duration-500 origin-bottom-right"/>
+              <rect x="16" y="34" width="48" height="38" rx="8" fill="#D97706" stroke="#FBBF24" stroke-width="2.5"/>
+              <circle cx="40" cy="50" r="5" fill="#451A03"/>
+              <path d="M38 52L36 62H44L42 52H38Z" fill="#451A03"/>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-4 gap-3 sm:gap-4 max-w-xs sm:max-w-sm mx-auto mb-8">
+            <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
+              <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 1</span>
+              <button onclick="changeWheel(1, 1)" aria-label="Aumentar dígito 1" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-1" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
+              <button onclick="changeWheel(1, -1)" aria-label="Diminuir dígito 1" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+            </div>
+
+            <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
+              <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 2</span>
+              <button onclick="changeWheel(2, 1)" aria-label="Aumentar dígito 2" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-2" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
+              <button onclick="changeWheel(2, -1)" aria-label="Diminuir dígito 2" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+            </div>
+
+            <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
+              <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 3</span>
+              <button onclick="changeWheel(3, 1)" aria-label="Aumentar dígito 3" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-3" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
+              <button onclick="changeWheel(3, -1)" aria-label="Diminuir dígito 3" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+            </div>
+
+            <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
+              <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 4</span>
+              <button onclick="changeWheel(4, 1)" aria-label="Aumentar dígito 4" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-4" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
+              <button onclick="changeWheel(4, -1)" aria-label="Diminuir dígito 4" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onclick="fillDiscoveredDigits()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline">
+              Preencher dígitos já validados
+            </button>
+          </div>
+
+          <button onclick="attemptUnlock()" class="mt-5 w-full sm:w-auto bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-900 font-display font-bold text-xl px-10 py-4 rounded-2xl shadow-xl glow-gold transition transform active:scale-95">
+            🔓 ABRIR CADEADO
+          </button>
+
+          <div id="lock-error-msg" class="hidden mt-6 bg-red-950/90 border border-red-500/60 text-red-200 p-4 rounded-2xl text-sm"></div>
+        </div>
+
+        <!-- ECRÃ DE VITÓRIA E RELATÓRIO FORMATIVO -->
+        <div id="victory-screen" class="hidden max-w-2xl mx-auto py-2">
+          <div id="printable-report" class="bg-gradient-to-b from-natal-cream to-white text-slate-800 rounded-3xl p-6 sm:p-8 border-4 border-amber-400 shadow-2xl text-left">
+            <div class="text-center border-b border-amber-200 pb-4 mb-5">
+              <div class="text-4xl mb-2">🎄🎁✨</div>
+              <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                Código Desbloqueado: 4 - 3 - 6 - 2
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-natal-red">
+                MISSÃO CUMPRIDA!
+              </h2>
+              <p class="text-sm sm:text-base font-semibold text-natal-green mt-1">
+                Cartão de Síntese Formativa • Operação Natal (9.º Ano)
+              </p>
+            </div>
+
+            <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div>
+                <div class="text-xs text-slate-500 font-semibold">Aluno(s) / Equipa</div>
+                <div id="cert-name" class="font-bold text-slate-900">Equipa de Salvadores do Natal</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 font-semibold">Modalidade de Trabalho</div>
+                <div id="cert-mode" class="font-bold text-indigo-800">Modo Padrão</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 font-semibold">Tempo Decorrido</div>
+                <div id="cert-time" class="font-mono font-bold text-natal-red">00:00</div>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Registo Formativo por Domínio Matemático</h3>
+              <div class="space-y-2 text-sm" id="domain-report-list"></div>
+            </div>
+
+            <div id="constructive-feedback-box" class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-2xl text-sm text-emerald-950 mb-6"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+              <button onclick="window.print()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition inline-flex items-center gap-2">
+                <span>🖨️</span> Imprimir / Guardar PDF Formativo
+              </button>
+              <button onclick="resetGame()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">
+                🔄 Recomeçar Atividade
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ DISCRETO COM ÁREA DO DOCENTE / SOLUCIONÁRIO -->
+    <footer class="mt-8 text-center text-xs text-slate-300/80 flex flex-col sm:flex-row items-center justify-between gap-3 px-2 no-print">
+      <div>Operação Natal: Escape Room Matemático • Recurso Pedagógico Interativo (9.º Ano)</div>
+      <div>
+        <button onclick="toggleTeacherModal()" class="text-slate-300 hover:text-amber-300 underline transition">
+          🔐 Área do Docente / Solucionário
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAL DA ÁREA DO DOCENTE / SOLUCIONÁRIO -->
+  <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white text-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl border-2 border-amber-400">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 class="font-display text-xl font-bold text-natal-red">🎓 Área do Docente • Solucionário e Orientações</h3>
+        <button onclick="toggleTeacherModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl">&times;</button>
+      </div>
+
+      <div id="teacher-confirm-step">
+        <p class="text-sm text-slate-600 mb-4">
+          Esta área contém todas as soluções passo a passo, o código final do cadeado e notas de exploração pedagógica. Confirmas que pretendes aceder ao solucionário docente?
+        </p>
+        <div class="flex justify-end gap-2">
+          <button onclick="toggleTeacherModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+          <button onclick="revealTeacherSolutions()" class="px-4 py-2 rounded-xl text-sm font-bold bg-natal-red text-white hover:bg-natal-redDark">Sim, mostrar solucionário</button>
+        </div>
+      </div>
+
+      <div id="teacher-content" class="hidden space-y-3 text-sm max-h-[68vh] overflow-y-auto pr-1">
+        <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200 text-indigo-950">
+          <div class="font-bold text-indigo-900">💡 Sugestão de Exploração em Sala de Aula:</div>
+          <p class="mt-1 text-xs leading-relaxed">
+            Ideal para trabalho a pares (45 a 50 minutos) no final do 1.º período. Alunos com medidas de suporte à aprendizagem (DL n.º 54/2018) podem ativar o <strong>Modo com Apoio Guiado</strong> no cabeçalho, garantindo autonomia sem estigma.
+          </p>
+        </div>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="font-bold text-natal-red">Desafio 1 — Números Reais (Dígito 1 = 4):</div>
+          <p class="text-slate-700 mt-1"><strong>Irracionais (4):</strong> &pi;, &radic;3, &radic;12 e &radic;45.<br/>
+          <strong>Racionais (5):</strong> &radic;25 = 5, 7/9, 0,(3) = 1/3, 2,5 e &minus;4.</p>
+        </div>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="font-bold text-sky-800">Desafio 2 — Intervalos (Dígito 2 = 3):</div>
+          <p class="text-slate-700 mt-1">a) A &cap; B = ]1, 5[<br/>
+          b) A &cup; B = [&minus;2, 7]<br/>
+          c) Inteiros em ]1, 5[: 2, 3 e 4 (3 números inteiros).</p>
+        </div>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="font-bold text-natal-red">Desafio 3 — Inequações (Dígito 3 = 6):</div>
+          <p class="text-slate-700 mt-1">3x &minus; 6 &le; x + 6 &hArr; 2x &le; 12 &hArr; <strong>x &le; 6</strong> | C.S. = <strong>]&minus;&infin;, 6]</strong> | Maior inteiro = <strong>6</strong>.</p>
+        </div>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="font-bold text-natal-green">Desafio 4 — Polinómios (Dígito 4 = 2):</div>
+          <p class="text-slate-700 mt-1">&minus;Q(x) = &minus;x&sup2; &minus; x + 4 | P(x) &minus; Q(x) = <strong>x&sup2; &minus; 4x + 5</strong> | Soma dos coeficientes = <strong>2</strong>.</p>
+        </div>
+        <div class="p-3 bg-amber-100 rounded-xl border border-amber-300 text-center font-bold text-amber-950">
+          CÓDIGO FINAL DO CADEADO: <span class="font-mono text-lg">4 3 6 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA JAVASCRIPT DA APLICAÇÃO                            -->
+  <!-- ========================================================= -->
+  <script>
+    const state = {
+      discoveredDigits: { 1: null, 2: null, 3: null, 4: null },
+      wheels: { 1: 0, 2: 0, 3: 0, 4: 0 },
+      selectedGifts: new Set(),
+      selectedInts2: new Set(),
+      attempts: { 1: 0, 2: 0, 3: 0, 4: 0 },
+      hintsUsed: { 1: false, 2: false, 3: false, 4: false },
+      supportMode: false,
+      secondsElapsed: 0,
+      timerRunning: true,
+      highlightInt: false,
+      audioEnabled: false,
+      musicEnabled: false
+    };
+
+    // ---------------------------------------------------------
+    // MOTOR DE ÁUDIO: MP3 (audio/ambient.mp3 -> ambient.mp3)
+    // COM FALLBACK AUTOMÁTICO PARA SINTETIZADOR WEB AUDIO
+    // ---------------------------------------------------------
+    const MP3_SOURCES = ['audio/ambient.mp3', 'ambient.mp3'];
+
+    const audioEngine = {
+      ctx: null,
+      musicTimer: null,
+      noteIndex: 0,
+      mp3El: null,
+      mp3Index: 0,
+      mp3Available: true,
+      usingSynthFallback: false,
+      melody: [
+        659.25, 659.25, 659.25, 0,
+        659.25, 659.25, 659.25, 0,
+        659.25, 783.99, 523.25, 587.33,
+        659.25, 0, 0, 0,
+        698.46, 698.46, 698.46, 698.46,
+        698.46, 659.25, 659.25, 659.25,
+        659.25, 587.33, 587.33, 659.25,
+        587.33, 0, 783.99, 0
+      ],
+
+      initMp3() {
+        if (this.mp3El) return;
+        this.mp3El = document.getElementById('bg-mp3');
+        if (!this.mp3El) return;
+
+        this.mp3El.volume = 0.35;
+        this.mp3El.src = MP3_SOURCES[this.mp3Index];
+
+        this.mp3El.addEventListener('error', () => {
+          this.mp3Index++;
+          if (this.mp3Index < MP3_SOURCES.length) {
+            this.mp3El.src = MP3_SOURCES[this.mp3Index];
+            this.mp3El.load();
+            if (state.musicEnabled) {
+              this.mp3El.play().catch(() => {});
+            }
+          } else {
+            // Nenhum MP3 encontrado: ativa melodia de reserva sem erro visível
+            this.mp3Available = false;
+            this.usingSynthFallback = true;
+            updateAudioUI();
+            if (state.musicEnabled) {
+              this.startSynthMusic();
+            }
+          }
+        });
+      },
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      playTone(freq, duration = 0.16, type = 'sine', volume = 0.08, delay = 0) {
+        if (!state.audioEnabled || !freq) return;
+        this.ensureContext();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      },
+
+      sfxClick() { this.playTone(520, 0.06, 'triangle', 0.05); },
+      sfxSuccess() {
+        this.playTone(523.25, 0.14, 'triangle', 0.09, 0);
+        this.playTone(659.25, 0.14, 'triangle', 0.09, 0.11);
+        this.playTone(783.99, 0.28, 'triangle', 0.1, 0.22);
+      },
+      sfxWarning() {
+        this.playTone(330, 0.14, 'sine', 0.07, 0);
+        this.playTone(277.18, 0.2, 'sine', 0.07, 0.12);
+      },
+      sfxError() {
+        this.playTone(220, 0.18, 'sawtooth', 0.05, 0);
+        this.playTone(185, 0.24, 'sawtooth', 0.05, 0.14);
+      },
+      sfxUnlock() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+          this.playTone(n, 0.24, 'triangle', 0.11, idx * 0.12);
+        });
+      },
+
+      startSynthMusic() {
+        this.stopSynthMusic();
+        this.ensureContext();
+        this.musicTimer = setInterval(() => {
+          if (!state.musicEnabled) return;
+          const freq = this.melody[this.noteIndex % this.melody.length];
+          if (freq) {
+            this.ensureContext();
+            if (this.ctx) {
+              const now = this.ctx.currentTime;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.exponentialRampToValueAtTime(0.022, now + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.3);
+            }
+          }
+          this.noteIndex++;
+        }, 420);
+      },
+
+      stopSynthMusic() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      },
+
+      startMusic() {
+        this.initMp3();
+        this.stopSynthMusic();
+
+        if (this.mp3El && this.mp3Available) {
+          this.mp3El.play().then(() => {
+            this.usingSynthFallback = false;
+            updateAudioUI();
+          }).catch(() => {
+            // Se falhar (ex.: ficheiro ainda não existe no GitHub), usa o sintetizador
+            this.usingSynthFallback = true;
+            updateAudioUI();
+            this.startSynthMusic();
+          });
+        } else {
+          this.usingSynthFallback = true;
+          updateAudioUI();
+          this.startSynthMusic();
+        }
+      },
+
+      stopMusic() {
+        this.stopSynthMusic();
+        if (this.mp3El) {
+          this.mp3El.pause();
+        }
+      }
+    };
+
+    function updateAudioUI() {
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      const audioBtn = document.getElementById('audio-toggle-btn');
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const badge = document.getElementById('music-source-badge');
+
+      if (state.audioEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Ligado';
+        audioBtn.className = "px-2.5 py-1.5 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 border border-emerald-300/60 text-xs font-bold text-white transition flex items-center gap-1";
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Som';
+        audioBtn.className = "px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-amber-200 transition flex items-center gap-1";
+      }
+
+      if (state.musicEnabled) {
+        musicBtn.className = "px-2.5 py-1.5 rounded-xl bg-amber-400/30 hover:bg-amber-400/40 border border-amber-300/60 text-xs font-semibold text-amber-100 transition flex items-center gap-1";
+        badge.textContent = audioEngine.usingSynthFallback ? 'Synth' : 'MP3';
+      } else {
+        musicBtn.className = "px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-red-100 transition flex items-center gap-1";
+        badge.textContent = 'MP3';
+      }
+    }
+
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      if (state.audioEnabled) {
+        audioEngine.ensureContext();
+        audioEngine.sfxClick();
+      }
+      updateAudioUI();
+    }
+
+    function toggleMusic() {
+      state.musicEnabled = !state.musicEnabled;
+      if (state.musicEnabled) {
+        audioEngine.startMusic();
+      } else {
+        audioEngine.stopMusic();
+      }
+      updateAudioUI();
+    }
+
+    // Dados dos 9 Presentes do Desafio 1
+    const giftsData = [
+      { id: 'g1', label: '√25', html: '<span class="math-font">&radic;<span class="radicand">25</span></span>', isIrrational: false, reason: '√25 = 5, que é um número inteiro e, portanto, racional (25 é um quadrado perfeito).', color: 'from-red-600 to-red-700' },
+      { id: 'g2', label: '7/9', html: '<span class="frac"><span>7</span><span>9</span></span>', isIrrational: false, reason: '7/9 já está escrito na forma de fração de números inteiros, logo é um número racional.', color: 'from-emerald-600 to-emerald-700' },
+      { id: 'g3', label: 'π', html: '<span class="math-font text-2xl">&pi;</span>', isIrrational: true, reason: 'π é uma dízima infinita não periódica, logo é um número irracional!', color: 'from-sky-600 to-sky-700' },
+      { id: 'g4', label: '0,(3)', html: '<span class="math-font">0,(3)</span>', isIrrational: false, reason: '0,(3) é uma dízima infinita periódica (igual a 1/3), logo é um número racional.', color: 'from-amber-600 to-amber-700' },
+      { id: 'g5', label: '√12', html: '<span class="math-font">&radic;<span class="radicand">12</span></span>', isIrrational: true, reason: '12 não é um quadrado perfeito, pelo que √12 é um número irracional!', color: 'from-red-600 to-red-700' },
+      { id: 'g6', label: '2,5', html: '<span class="math-font">2,5</span>', isIrrational: false, reason: '2,5 é uma dízima finita (25/10 = 5/2), logo é um número racional.', color: 'from-emerald-600 to-emerald-700' },
+      { id: 'g7', label: '√3', html: '<span class="math-font">&radic;<span class="radicand">3</span></span>', isIrrational: true, reason: '3 não é um quadrado perfeito, logo √3 é um número irracional!', color: 'from-sky-600 to-sky-700' },
+      { id: 'g8', label: '√45', html: '<span class="math-font">&radic;<span class="radicand">45</span></span>', isIrrational: true, reason: '45 não é um quadrado perfeito, logo √45 é um número irracional!', color: 'from-amber-600 to-amber-700' },
+      { id: 'g9', label: '-4', html: '<span class="math-font">&minus;4</span>', isIrrational: false, reason: '−4 é um número inteiro negativo, logo pertence ao conjunto dos números racionais.', color: 'from-red-600 to-red-700' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGifts();
+      startTimer();
+      initSnow();
+      audioEngine.initMp3();
+      updateAudioUI();
+    });
+
+    function setSupportMode(enabled) {
+      audioEngine.sfxClick();
+      state.supportMode = enabled;
+      document.body.classList.toggle('support-mode', enabled);
+      const stdBtn = document.getElementById('mode-standard-btn');
+      const guiBtn = document.getElementById('mode-guided-btn');
+      if (enabled) {
+        guiBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-amber-300 text-slate-950 shadow";
+        stdBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white";
+      } else {
+        stdBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-white text-natal-redDark shadow";
+        guiBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white";
+      }
+    }
+
+    function startTimer() {
+      setInterval(() => {
+        if (state.timerRunning) {
+          state.secondsElapsed++;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.secondsElapsed / 60)).padStart(2, '0');
+      const secs = String(state.secondsElapsed % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
+
+    function toggleTimer() {
+      audioEngine.sfxClick();
+      state.timerRunning = !state.timerRunning;
+      document.getElementById('timer-display').classList.toggle('opacity-50', !state.timerRunning);
+    }
+
+    function switchTab(tabIndex) {
+      audioEngine.sfxClick();
+      document.querySelectorAll('.challenge-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`panel-${tabIndex}`).classList.remove('hidden');
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (i === tabIndex) {
+          btn.className = i === 5
+            ? "tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-lg bg-amber-300 text-slate-950 border-2 border-white scale-[1.02]"
+            : "tab-btn active flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-lg bg-white text-natal-red border-2 border-amber-400 scale-[1.02]";
+        } else {
+          btn.className = i === 5
+            ? "tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-md bg-amber-400 hover:bg-amber-300 text-slate-900 border-2 border-amber-200"
+            : "tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent";
+        }
+      }
+    }
+
+    function toggleHint(num) {
+      audioEngine.sfxClick();
+      const hint = document.getElementById(`hint-${num}`);
+      hint.classList.toggle('hidden');
+      if (!hint.classList.contains('hidden')) state.hintsUsed[num] = true;
+    }
+
+    function insertSymbol(inputId, symbol) {
+      audioEngine.sfxClick();
+      const input = document.getElementById(inputId);
+      input.value += symbol;
+      input.focus();
+    }
+
+    function setDiscoveredDigit(challengeNum, digit) {
+      state.discoveredDigits[challengeNum] = digit;
+      const hd = document.getElementById(`hd-${challengeNum}`);
+      hd.textContent = digit;
+      hd.className = "w-7 h-8 rounded-lg bg-emerald-500 border border-emerald-200 flex items-center justify-center font-mono font-extrabold text-sm text-white shadow";
+
+      const badge = document.getElementById(`badge-${challengeNum}`);
+      badge.innerHTML = "&#10003;";
+      badge.className = "w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold";
+
+      state.wheels[challengeNum] = digit;
+      document.getElementById(`wheel-${challengeNum}`).textContent = digit;
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById('gifts-grid');
+      grid.innerHTML = '';
+
+      giftsData.forEach(gift => {
+        const isSelected = state.selectedGifts.has(gift.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleGift(gift.id);
+        btn.className = `relative group rounded-2xl p-3 sm:p-4 transition-all duration-200 flex flex-col items-center justify-center border-2 ${
+          isSelected 
+            ? 'bg-emerald-50 border-emerald-500 shadow-lg scale-[1.03]' 
+            : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-amber-400 shadow-sm'
+        }`;
+
+        btn.innerHTML = `
+          <div class="w-full h-3 rounded-t-lg bg-gradient-to-r ${gift.color} mb-2 relative flex justify-center">
+            <span class="w-3 h-3 -mt-1.5 rounded-full border-2 border-amber-300 bg-amber-400"></span>
+          </div>
+          <div class="bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-2.5 w-full text-center font-bold text-lg sm:text-xl text-slate-900 shadow-inner">
+            ${gift.html}
+          </div>
+          <div class="mt-2 text-[11px] font-bold ${isSelected ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600'}">
+            ${isSelected ? '🛷 No trenó!' : '+ Colocar no trenó'}
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('selected-gifts-count').textContent = state.selectedGifts.size;
+    }
+
+    function toggleGift(id) {
+      const gift = giftsData.find(g => g.id === id);
+      const liveFb = document.getElementById('gift-live-feedback');
+
+      if (state.selectedGifts.has(id)) {
+        audioEngine.sfxClick();
+        state.selectedGifts.delete(id);
+        liveFb.classList.add('hidden');
+      } else {
+        state.selectedGifts.add(id);
+        liveFb.classList.remove('hidden');
+        if (gift.isIrrational) {
+          audioEngine.sfxClick();
+          liveFb.className = "max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border bg-emerald-50 border-emerald-300 text-emerald-900";
+          liveFb.innerHTML = `✅ <strong>Boa escolha!</strong> ${gift.reason}`;
+        } else {
+          audioEngine.sfxWarning();
+          liveFb.className = "max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border bg-amber-50 border-amber-300 text-amber-950";
+          liveFb.innerHTML = `⚠️ <strong>Atenção ao rótulo (${gift.label}):</strong> ${gift.reason} Clica novamente para o retirar do trenó.`;
+        }
+      }
+      renderGifts();
+    }
+
+    function checkChallenge1() {
+      state.attempts[1]++;
+      const ans = parseInt(document.getElementById('ans-1').value, 10);
+      const justA = document.getElementById('just-1a').value;
+      const justB = document.getElementById('just-1b').value;
+      const fb = document.getElementById('feedback-1');
+      fb.classList.remove('hidden');
+
+      const irrationalIds = giftsData.filter(g => g.isIrrational).map(g => g.id);
+      const selectedArray = Array.from(state.selectedGifts);
+      const exactMatch = irrationalIds.length === selectedArray.length && irrationalIds.every(id => state.selectedGifts.has(id));
+      const justOk = (justA === 'ok' && justB === 'ok');
+
+      if (ans === 4 && exactMatch && justOk) {
+        audioEngine.sfxSuccess();
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
+        fb.innerHTML = "🎉 <strong>Excelente raciocínio!</strong> Selecionaste os 4 números irracionais (&pi;, &radic;3, &radic;12 e &radic;45) e justificaste corretamente os casos de &radic;25 e 0,(3). Descobriste o <strong>1.º Dígito: 4</strong>!";
+        setDiscoveredDigit(1, 4);
+      } else {
+        audioEngine.sfxWarning();
+        let issues = [];
+        if (!exactMatch) issues.push("Etapa 1: verifica os presentes no trenó (devem ficar apenas &pi;, &radic;3, &radic;12 e &radic;45)");
+        if (!justOk) issues.push("Etapa 2: revê as justificações sobre porque é que &radic;25 e 0,(3) são racionais");
+        if (ans !== 4) issues.push("Etapa 3: conta o número total de etiquetas irracionais identificadas");
+
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
+        fb.innerHTML = `🧭 <strong>Análise Formativa — Quase lá!</strong> Rever os seguintes pontos:<ul class="list-disc ml-5 mt-1 space-y-1">${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
+      }
+    }
+
+    function toggleHighlightIntersection() {
+      audioEngine.sfxClick();
+      state.highlightInt = !state.highlightInt;
+      document.getElementById('svg-int-zone').setAttribute('fill-opacity', state.highlightInt ? '0.18' : '0');
+      document.getElementById('svg-int-label').setAttribute('opacity', state.highlightInt ? '1' : '0');
+    }
+
+    function toggleIntChip(num) {
+      const chip = document.getElementById(`chip-int-${num}`);
+      const chipFb = document.getElementById('chip-feedback-2');
+
+      if (state.selectedInts2.has(num)) {
+        audioEngine.sfxClick();
+        state.selectedInts2.delete(num);
+        chip.className = "px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition";
+        chipFb.classList.add('hidden');
+      } else {
+        state.selectedInts2.add(num);
+        if (num === 1 || num === 5) {
+          audioEngine.sfxWarning();
+          chip.className = "px-3.5 py-2 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-900 font-mono font-bold text-base transition";
+          chipFb.classList.remove('hidden');
+          chipFb.innerHTML = `⚠️ <strong>Atenção ao extremo ${num}:</strong> No intervalo <span class="math-font">]1, 5[</span>, o extremo ${num} tem <strong>bola aberta</strong>, logo <strong>${num} não pertence</strong> à interseção!`;
+        } else {
+          audioEngine.sfxClick();
+          chip.className = "px-3.5 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-mono font-bold text-base transition";
+          chipFb.classList.add('hidden');
+        }
+      }
+    }
+
+    function normalizeIntervalNumbers(str) {
+      return str.replace(/\s+/g, '').replace(';', ',');
+    }
+
+    function checkChallenge2() {
+      state.attempts[2]++;
+      const leftA = document.getElementById('ans-2a-left').value;
+      const valA = normalizeIntervalNumbers(document.getElementById('ans-2a-val').value);
+      const rightA = document.getElementById('ans-2a-right').value;
+      const okA = (leftA === ']' && valA === '1,5' && rightA === '[');
+
+      const leftB = document.getElementById('ans-2b-left').value;
+      const valB = normalizeIntervalNumbers(document.getElementById('ans-2b-val').value);
+      const rightB = document.getElementById('ans-2b-right').value;
+      const okB = (leftB === '[' && valB === '-2,7' && rightB === ']');
+
+      const chipsOk = (state.selectedInts2.size === 3 && state.selectedInts2.has(2) && state.selectedInts2.has(3) && state.selectedInts2.has(4));
+      const ansC = parseInt(document.getElementById('ans-2c').value, 10);
+      const okC = (ansC === 3);
+
+      document.getElementById('status-2a').innerHTML = okA ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+      document.getElementById('status-2b').innerHTML = okB ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+
+      const fb = document.getElementById('feedback-2');
+      fb.classList.remove('hidden');
+
+      if (okA && okB && chipsOk && okC) {
+        audioEngine.sfxSuccess();
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
+        fb.innerHTML = "🎉 <strong>Perfeito!</strong> Identificaste rigorosamente <span class='math-font'>A &cap; B = ]1, 5[</span>, <span class='math-font'>A &cup; B = [&minus;2, 7]</span> e os 3 números inteiros interiores (2, 3 e 4). Descobriste o <strong>2.º Dígito: 3</strong>!";
+        setDiscoveredDigit(2, 3);
+      } else {
+        audioEngine.sfxWarning();
+        let tips = [];
+        if (!okA) tips.push("Etapa 1: verifica o intervalo de interseção ]1, 5[");
+        if (!okB) tips.push("Etapa 2: a reunião junta todo o percurso de &minus;2 a 7");
+        if (!chipsOk) tips.push("Etapa 3: seleciona apenas 2, 3 e 4");
+        if (!okC) tips.push("Etapa 4: indica o total de números inteiros selecionados");
+
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
+        fb.innerHTML = `🧭 <strong>Análise Formativa — Revê os seguintes passos:</strong><ul class="list-disc ml-5 mt-1 space-y-1">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+      }
+    }
+
+    function checkChallenge3() {
+      state.attempts[3]++;
+      const rawStep1 = document.getElementById('ans-3-step1').value.replace(/\s+/g, '').replace(/−/g, '-').toLowerCase();
+      const okStep1 = (rawStep1 === '3x-6');
+
+      const rawStep2a = document.getElementById('ans-3-step2a').value.replace(/\s+/g, '').toLowerCase();
+      const numStep2b = parseInt(document.getElementById('ans-3-step2b').value, 10);
+      const okStep2 = (rawStep2a === '2x' && numStep2b === 12);
+
+      const opA = document.getElementById('ans-3a-op').value;
+      const numA = parseInt(document.getElementById('ans-3a-num').value, 10);
+      const okA = (opA === '<=' && numA === 6);
+
+      const rawB = document.getElementById('ans-3b').value.replace(/\s+/g, '').replace(';', ',').toLowerCase();
+      const okB = (rawB === ']-∞,6]' || rawB === ']-inf,6]' || rawB === ']-infinito,6]');
+
+      const ansC = parseInt(document.getElementById('ans-3c').value, 10);
+      const okC = (ansC === 6);
+
+      document.getElementById('status-3-step1').innerHTML = okStep1 ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+      document.getElementById('status-3-step2').innerHTML = okStep2 ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+      document.getElementById('status-3a').innerHTML = okA ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+      document.getElementById('status-3b').innerHTML = okB ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+
+      const fb = document.getElementById('feedback-3');
+      fb.classList.remove('hidden');
+
+      if (okStep1 && okStep2 && okA && okB && okC) {
+        audioEngine.sfxSuccess();
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
+        fb.innerHTML = "🎉 <strong>Trenó pronto a descolar!</strong> Descobriste o <strong>3.º Dígito: 6</strong>!";
+        setDiscoveredDigit(3, 6);
+      } else {
+        audioEngine.sfxWarning();
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
+        fb.innerHTML = "🧭 <strong>Análise Formativa:</strong> Verifica os passos assinalados (3x &minus; 6 &le; x + 6 &rarr; x &le; 6).";
+      }
+    }
+
+    function checkChallenge4() {
+      state.attempts[4]++;
+      const rawStep1 = document.getElementById('ans-4-step1').value.replace(/\s+/g, '').replace(/\^2/g, '²').replace(/−/g, '-').toLowerCase();
+      const okStep1 = (rawStep1 === '-x²-x+4' || rawStep1 === '-1x²-1x+4');
+
+      const rawA = document.getElementById('ans-4a').value.replace(/\s+/g, '').replace(/\^2/g, '²').replace(/−/g, '-')
+        .toLowerCase();
+      const okA = (rawA === 'x²-4x+5' || rawA === '1x²-4x+5');
+
+      const ansB = parseInt(document.getElementById('ans-4b').value, 10);
+      const okB = (ansB === 2);
+
+      document.getElementById('status-4-step1').innerHTML = okStep1 ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+      document.getElementById('status-4a').innerHTML = okA ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+
+      const fb = document.getElementById('feedback-4');
+      fb.classList.remove('hidden');
+
+      if (okStep1 && okA && okB) {
+        audioEngine.sfxSuccess();
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
+        fb.innerHTML = "🎉 <strong>Fantástico!</strong> Descobriste o <strong>4.º Dígito: 2</strong>!";
+        setDiscoveredDigit(4, 2);
+      } else {
+        audioEngine.sfxWarning();
+        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
+        fb.innerHTML = "🧭 <strong>Análise Formativa:</strong> Atenção aos sinais de &minus;Q(x) = &minus;x&sup2; &minus; x + 4.";
+      }
+    }
+
+    function changeWheel(wheelNum, delta) {
+      audioEngine.sfxClick();
+      state.wheels[wheelNum] = (state.wheels[wheelNum] + delta + 10) % 10;
+      document.getElementById(`wheel-${wheelNum}`).textContent = state.wheels[wheelNum];
+    }
+
+    function fillDiscoveredDigits() {
+      audioEngine.sfxClick();
+      for (let i = 1; i <= 4; i++) {
+        if (state.discoveredDigits[i] !== null) {
+          state.wheels[i] = state.discoveredDigits[i];
+          document.getElementById(`wheel-${i}`).textContent = state.wheels[i];
+        }
+      }
+    }
+
+    function generateFormativeReport() {
+      const teamInput = document.getElementById('team-name').value.trim();
+      document.getElementById('cert-name').textContent = teamInput || 'Equipa de Salvadores do Natal';
+      document.getElementById('cert-mode').textContent = state.supportMode ? 'Modo com Apoio Guiado (DL n.º 54/2018)' : 'Modo Padrão';
+      document.getElementById('cert-time').textContent = document.getElementById('timer-display').textContent;
+
+      const domains = [
+        { num: 1, name: 'Números Reais (Racionais e Irracionais)' },
+        { num: 2, name: 'Intervalos de Números Reais (Interseção e Reunião)' },
+        { num: 3, name: 'Inequações do 1.º Grau' },
+        { num: 4, name: 'Operações com Polinómios' }
+      ];
+
+      const listEl = document.getElementById('domain-report-list');
+      listEl.innerHTML = '';
+      let domainsToReview = [];
+
+      domains.forEach(d => {
+        const att = state.attempts[d.num];
+        const hintTag = state.hintsUsed[d.num] ? ' • Pista consultada' : '';
+        let statusBadge = '';
+        if (att <= 1) {
+          statusBadge = `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Consolidado (1.ª tentativa${hintTag})</span>`;
+        } else {
+          statusBadge = `<span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Superado em ${att} tentativas${hintTag}</span>`;
+          domainsToReview.push(d.name);
+        }
+        const row = document.createElement('div');
+        row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200";
+        row.innerHTML = `<div><span class="font-bold text-slate-800">Desafio ${d.num}:</span> <span class="text-slate-700">${d.name}</span></div><div>${statusBadge}</div>`;
+        listEl.appendChild(row);
+      });
+
+      const fbBox = document.getElementById('constructive-feedback-box');
+      fbBox.innerHTML = domainsToReview.length === 0
+        ? `<strong>Parecer Pedagógico:</strong> Excelente domínio dos conteúdos do 9.º ano!`
+        : `<strong>Parecer Pedagógico:</strong> Missão concluída! Revê: <strong>${domainsToReview.join('; ')}</strong>.`;
+    }
+
+    function attemptUnlock() {
+      const code = `${state.wheels[1]}${state.wheels[2]}${state.wheels[3]}${state.wheels[4]}`;
+      const errorBox = document.getElementById('lock-error-msg');
+      const padlockSvg = document.getElementById('padlock-svg');
+
+      if (code === '4362') {
+        audioEngine.sfxUnlock();
+        state.timerRunning = false;
+        errorBox.classList.add('hidden');
+        document.getElementById('padlock-shackle').style.transform = 'translateY(-10px) rotate(12deg)';
+        setTimeout(() => {
+          document.getElementById('lock-container').classList.add('hidden');
+          document.getElementById('victory-screen').classList.remove('hidden');
+          generateFormativeReport();
+          launchConfetti();
+        }, 550);
+      } else {
+        audioEngine.sfxError();
+        padlockSvg.classList.remove('animate-shake');
+        void padlockSvg.offsetWidth;
+        padlockSvg.classList.add('animate-shake');
+        errorBox.classList.remove('hidden');
+        errorBox.innerHTML = `🔒 <strong>O código ${state.wheels[1]}-${state.wheels[2]}-${state.wheels[3]}-${state.wheels[4]} não abriu o cadeado!</strong>`;
+      }
+    }
+
+    function resetGame() {
+      audioEngine.sfxClick();
+      state.discoveredDigits = { 1: null, 2: null, 3: null, 4: null };
+      state.wheels = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      state.selectedGifts.clear();
+      state.selectedInts2.clear();
+      state.attempts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      state.hintsUsed = { 1: false, 2: false, 3: false, 4: false };
+      state.secondsElapsed = 0;
+      state.timerRunning = true;
+
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`hd-${i}`).textContent = '?';
+        document.getElementById(`badge-${i}`).textContent = i;
+        document.getElementById(`wheel-${i}`).textContent = '0';
+        const fb = document.getElementById(`feedback-${i}`);
+        if (fb) fb.classList.add('hidden');
+      }
+      renderGifts();
+      document.getElementById('victory-screen').classList.add('hidden');
+      document.getElementById('lock-container').classList.remove('hidden');
+      switchTab(1);
+    }
+
+    function toggleTeacherModal() {
+      audioEngine.sfxClick();
+      const modal = document.getElementById('teacher-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('teacher-confirm-step').classList.remove('hidden');
+        document.getElementById('teacher-content').classList.add('hidden');
+      }
+    }
+
+    function revealTeacherSolutions() {
+      audioEngine.sfxClick();
+      document.getElementById('teacher-confirm-step').classList.add('hidden');
+      document.getElementById('teacher-content').classList.remove('hidden');
+    }
+
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+      const flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1,
+        speed: Math.random() * 0.9 + 0.3,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+        }
+        ctx.fill();
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FBBF24', '#EF4444', '#10B981', '#38BDF8', '#FFFFFF'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2,
+        vx: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of pieces) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += p.spin;
+        }
+        frames++;
+        if (frames < 260) requestAnimationFrame(animateConfetti);
+        else canvas.classList.add('hidden');
+      }
+      animateConfetti();
+    }
+  </script>
+</body>
+</html>
