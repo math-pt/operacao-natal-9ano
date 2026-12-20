@@ -3,176 +3,489 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operação Natal: Escape Room Matemático</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Fredoka para títulos festivos -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Fredoka', 'sans-serif'],
-          },
-          colors: {
-            natal: {
-              red: '#B91C1C',
-              redDark: '#7F1D1D',
-              green: '#14532D',
-              greenMid: '#166534',
-              gold: '#D97706',
-              goldLight: '#FBBF24',
-              ice: '#E0F2FE',
-              iceDark: '#0369A1',
-              cream: '#FFFBEB',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <title>Operação Natal — 3.º Ciclo (9.º Ano)</title>
+<style>
+  *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+  html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: Inter, Arial, sans-serif; }
+  body { margin: 0; line-height: inherit; }
+  h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+  h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  ul.list-disc { list-style-type: disc; }
+  button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+  button, select { text-transform: none; }
+  button { background-color: transparent; background-image: none; cursor: pointer; }
+  button:disabled { cursor: default; }
+  img, svg, canvas { display: block; vertical-align: middle; }
+  progress { vertical-align: baseline; }
 
-  <style>
-    /* Tipografia matemática limpa */
-    .math-font {
-      font-family: 'Times New Roman', Georgia, serif;
-      font-size: 1.15em;
-    }
-    .radicand {
-      border-top: 1.5px solid currentColor;
-      padding-left: 2px;
-      padding-right: 3px;
-      display: inline-block;
-      line-height: 1.1;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      vertical-align: middle;
-      text-align: center;
-      font-size: 0.9em;
-      line-height: 1.1;
-    }
-    .frac > span:first-child {
-      border-bottom: 1.5px solid currentColor;
-      padding: 0 3px;
-    }
-    .frac > span:last-child {
-      padding: 0 3px;
-    }
+  .selection\:bg-amber-200 ::selection, .selection\:bg-amber-200::selection { background-color: #fde68a; }
+  .selection\:text-natal-redDark ::selection, .selection\:text-natal-redDark::selection { color: #7f1d1d; }
 
-    /* Estilos específicos para Modo com Apoio Guiado (DL n.º 54/2018) */
-    body.support-mode {
-      letter-spacing: 0.015em;
-    }
-    body.support-mode .challenge-panel p,
-    body.support-mode .challenge-panel label,
-    body.support-mode .challenge-panel span {
-      line-height: 1.65;
-    }
-    body.support-mode .dl54-scaffold {
-      display: block !important;
-    }
+  .block { display: block; }
+  .inline-block { display: inline-block; }
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+  .relative { position: relative; }
+  .absolute { position: absolute; }
+  .fixed { position: fixed; }
+  .inset-0 { inset: 0; }
+  .-right-8 { right: -2rem; }
+  .-bottom-8 { bottom: -2rem; }
+  .z-10 { z-index: 10; }
+  .z-50 { z-index: 50; }
+  .overflow-hidden { overflow: hidden; }
+  .overflow-x-auto { overflow-x: auto; }
+  .overflow-x-hidden { overflow-x: hidden; }
+  .pointer-events-none { pointer-events: none; }
+  .select-none { user-select: none; }
+  .shrink-0 { flex-shrink: 0; }
 
-    /* Estilos de Impressão para o Cartão de Síntese Formativa */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-report, #printable-report * {
-        visibility: visible;
-      }
-      #printable-report {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        color: black !important;
-        box-shadow: none !important;
-        border: 2px solid #1E293B !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-start { align-items: flex-start; }
+  .items-center { align-items: center; }
+  .justify-center { justify-content: center; }
+  .justify-between { justify-content: space-between; }
+  .justify-end { justify-content: flex-end; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gap-1 { gap: 0.25rem; }
+  .gap-1\.5 { gap: 0.375rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .gap-5 { gap: 1.25rem; }
 
-    /* Neve animada suave em fundo */
-    #snow-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
+  .p-0\.5 { padding: 0.125rem; }
+  .p-1\.5 { padding: 0.375rem; }
+  .p-2 { padding: 0.5rem; }
+  .p-3 { padding: 0.75rem; }
+  .p-3\.5 { padding: 0.875rem; }
+  .p-4 { padding: 1rem; }
+  .p-5 { padding: 1.25rem; }
+  .p-6 { padding: 1.5rem; }
+  .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+  .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+  .px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .pt-1 { padding-top: 0.25rem; }
+  .pt-2 { padding-top: 0.5rem; }
+  .pt-4 { padding-top: 1rem; }
+  .pb-4 { padding-bottom: 1rem; }
+  .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+  .-mt-1\.5 { margin-top: -0.375rem; }
+  .mt-0\.5 { margin-top: 0.125rem; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-1\.5 { margin-top: 0.375rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 0.75rem; }
+  .mt-4 { margin-top: 1rem; }
+  .mt-6 { margin-top: 1.5rem; }
+  .mt-8 { margin-top: 2rem; }
+  .mb-1 { margin-bottom: 0.25rem; }
+  .mb-2 { margin-bottom: 0.5rem; }
+  .mb-2\.5 { margin-bottom: 0.625rem; }
+  .mb-3 { margin-bottom: 0.75rem; }
+  .mb-4 { margin-bottom: 1rem; }
+  .mb-5 { margin-bottom: 1.25rem; }
+  .mb-6 { margin-bottom: 1.5rem; }
+  .mb-8 { margin-bottom: 2rem; }
+  .ml-1 { margin-left: 0.25rem; }
+  .ml-2 { margin-left: 0.5rem; }
+  .ml-5 { margin-left: 1.25rem; }
+  .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+  .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
 
-    /* Animação de abanar o cadeado */
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px) rotate(-3deg); }
-      40% { transform: translateX(10px) rotate(3deg); }
-      60% { transform: translateX(-8px) rotate(-2deg); }
-      80% { transform: translateX(8px) rotate(2deg); }
-    }
-    .animate-shake {
-      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
-    }
+  .w-3 { width: 0.75rem; }
+  .w-4 { width: 1rem; }
+  .w-6 { width: 1.5rem; }
+  .w-7 { width: 1.75rem; }
+  .w-12 { width: 3rem; }
+  .w-16 { width: 4rem; }
+  .w-20 { width: 5rem; }
+  .w-24 { width: 6rem; }
+  .w-28 { width: 7rem; }
+  .w-36 { width: 9rem; }
+  .w-40 { width: 10rem; }
+  .w-44 { width: 11rem; }
+  .w-48 { width: 12rem; }
+  .w-full { width: 100%; }
+  .min-w-\[520px\] { min-width: 520px; }
+  .max-w-xs { max-width: 20rem; }
+  .max-w-lg { max-width: 32rem; }
+  .max-w-xl { max-width: 36rem; }
+  .max-w-2xl { max-width: 42rem; }
+  .max-w-5xl { max-width: 64rem; }
+  .h-3 { height: 0.75rem; }
+  .h-4 { height: 1rem; }
+  .h-8 { height: 2rem; }
+  .h-11 { height: 2.75rem; }
+  .h-12 { height: 3rem; }
+  .h-14 { height: 3.5rem; }
+  .h-24 { height: 6rem; }
+  .h-48 { height: 12rem; }
+  .h-auto { height: auto; }
+  .min-h-screen { min-height: 100vh; }
 
-    /* Animação de brilho suave */
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
-      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.85); }
-    }
-    .glow-gold {
-      animation: pulseGlow 2.5s infinite;
-    }
+  .font-display { font-family: "Trebuchet MS", Arial, sans-serif; }
+  .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .font-medium { font-weight: 500; }
+  .font-semibold { font-weight: 600; }
+  .font-bold { font-weight: 700; }
+  .font-extrabold { font-weight: 800; }
+  .text-\[10px\] { font-size: 10px; line-height: 1.4; }
+  .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+  .text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .text-base { font-size: 1rem; line-height: 1.5rem; }
+  .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .uppercase { text-transform: uppercase; }
+  .underline { text-decoration-line: underline; }
+  .leading-relaxed { line-height: 1.625; }
+  .tracking-tight { letter-spacing: -0.025em; }
+  .tracking-wider { letter-spacing: 0.05em; }
+  .tracking-widest { letter-spacing: 0.1em; }
 
-    /* Esconder setas padrão dos inputs numéricos */
-    input[type=number]::-webkit-inner-spin-button, 
-    input[type=number]::-webkit-outer-spin-button { 
-      -webkit-appearance: none; 
-      margin: 0; 
+  .text-white { color: #ffffff; }
+  .text-white\/10 { color: rgba(255,255,255,0.1); }
+  .text-slate-300 { color: #cbd5e1; }
+  .text-slate-300\/80 { color: rgba(203,213,225,0.8); }
+  .text-slate-400 { color: #94a3b8; }
+  .text-slate-500 { color: #64748b; }
+  .text-slate-700 { color: #334155; }
+  .text-slate-800 { color: #1e293b; }
+  .text-slate-900 { color: #0f172a; }
+  .text-slate-950 { color: #020617; }
+  .text-red-100 { color: #fee2e2; }
+  .text-red-200 { color: #fecaca; }
+  .text-red-500 { color: #ef4444; }
+  .text-natal-red { color: #B91C1C; }
+  .text-natal-redDark { color: #7F1D1D; }
+  .text-natal-green { color: #14532D; }
+  .text-amber-100 { color: #fef3c7; }
+  .text-amber-200 { color: #fde68a; }
+  .text-amber-300 { color: #fcd34d; }
+  .text-amber-700 { color: #b45309; }
+  .text-amber-800 { color: #92400e; }
+  .text-amber-900 { color: #78350f; }
+  .text-amber-950 { color: #451a03; }
+  .text-emerald-200 { color: #a7f3d0; }
+  .text-emerald-600 { color: #059669; }
+  .text-emerald-700 { color: #047857; }
+  .text-emerald-800 { color: #065f46; }
+  .text-emerald-900 { color: #064e3b; }
+  .text-emerald-950 { color: #022c22; }
+  .text-sky-700 { color: #0369a1; }
+  .text-sky-800 { color: #075985; }
+  .text-sky-900 { color: #0c4a6e; }
+  .text-indigo-800 { color: #3730a3; }
+  .text-indigo-900 { color: #312e81; }
+  .text-indigo-950 { color: #1e1b4b; }
+  .placeholder-red-200\/70::placeholder { color: rgba(254,202,202,0.7); }
+
+  .bg-white { background-color: #ffffff; }
+  .bg-white\/10 { background-color: rgba(255,255,255,0.1); }
+  .bg-white\/15 { background-color: rgba(255,255,255,0.15); }
+  .bg-white\/95 { background-color: rgba(255,255,255,0.95); }
+  .bg-black\/25 { background-color: rgba(0,0,0,0.25); }
+  .bg-black\/30 { background-color: rgba(0,0,0,0.3); }
+  .bg-slate-50 { background-color: #f8fafc; }
+  .bg-slate-800 { background-color: #1e293b; }
+  .bg-slate-900 { background-color: #0f172a; }
+  .bg-slate-950\/70 { background-color: rgba(2,6,23,0.7); }
+  .bg-slate-950\/85 { background-color: rgba(2,6,23,0.85); }
+  .bg-red-50 { background-color: #fef2f2; }
+  .bg-red-50\/70 { background-color: rgba(254,242,242,0.7); }
+  .bg-red-950\/90 { background-color: rgba(69,10,10,0.9); }
+  .bg-natal-green { background-color: #14532D; }
+  .bg-amber-50 { background-color: #fffbeb; }
+  .bg-amber-50\/60 { background-color: rgba(255,251,235,0.6); }
+  .bg-amber-50\/70 { background-color: rgba(255,251,235,0.7); }
+  .bg-amber-50\/90 { background-color: rgba(255,251,235,0.9); }
+  .bg-amber-100 { background-color: #fef3c7; }
+  .bg-amber-100\/80 { background-color: rgba(254,243,199,0.8); }
+  .bg-amber-300 { background-color: #fcd34d; }
+  .bg-amber-400 { background-color: #fbbf24; }
+  .bg-amber-400\/15 { background-color: rgba(251,191,36,0.15); }
+  .bg-amber-400\/20 { background-color: rgba(251,191,36,0.2); }
+  .bg-amber-500\/20 { background-color: rgba(245,158,11,0.2); }
+  .bg-amber-600 { background-color: #d97706; }
+  .bg-emerald-50 { background-color: #ecfdf5; }
+  .bg-emerald-50\/80 { background-color: rgba(236,253,245,0.8); }
+  .bg-emerald-100 { background-color: #d1fae5; }
+  .bg-emerald-500 { background-color: #10b981; }
+  .bg-emerald-500\/20 { background-color: rgba(16,185,129,0.2); }
+  .bg-sky-50 { background-color: #f0f9ff; }
+  .bg-sky-50\/80 { background-color: rgba(240,249,255,0.8); }
+  .bg-sky-100 { background-color: #e0f2fe; }
+  .bg-sky-800 { background-color: #075985; }
+  .bg-indigo-50 { background-color: #eef2ff; }
+
+  .bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+  .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+  .from-slate-900 { --tw-gradient-from: #0f172a; --tw-gradient-to: rgba(15,23,42,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-natal-redDark { --tw-gradient-from: #7F1D1D; --tw-gradient-to: rgba(127,29,29,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-amber-400 { --tw-gradient-from: #fbbf24; --tw-gradient-to: rgba(251,191,36,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-natal-cream { --tw-gradient-from: #FFFBEB; --tw-gradient-to: rgba(255,251,235,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-red-600 { --tw-gradient-from: #dc2626; --tw-gradient-to: rgba(220,38,38,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-emerald-600 { --tw-gradient-from: #059669; --tw-gradient-to: rgba(5,150,105,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-sky-600 { --tw-gradient-from: #0284c7; --tw-gradient-to: rgba(2,132,199,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-amber-600 { --tw-gradient-from: #d97706; --tw-gradient-to: rgba(217,119,6,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .via-natal-green { --tw-gradient-stops: var(--tw-gradient-from), #14532D, var(--tw-gradient-to); }
+  .via-natal-red { --tw-gradient-stops: var(--tw-gradient-from), #B91C1C, var(--tw-gradient-to); }
+  .to-slate-900 { --tw-gradient-to: #0f172a; }
+  .to-slate-800 { --tw-gradient-to: #1e293b; }
+  .to-natal-redDark { --tw-gradient-to: #7F1D1D; }
+  .to-amber-500 { --tw-gradient-to: #f59e0b; }
+  .to-white { --tw-gradient-to: #ffffff; }
+  .to-red-700 { --tw-gradient-to: #b91c1c; }
+  .to-emerald-700 { --tw-gradient-to: #047857; }
+  .to-sky-700 { --tw-gradient-to: #0369a1; }
+  .to-amber-700 { --tw-gradient-to: #b45309; }
+
+  .border { border-width: 1px; }
+  .border-2 { border-width: 2px; }
+  .border-4 { border-width: 4px; }
+  .border-t { border-top-width: 1px; }
+  .border-b { border-bottom-width: 1px; }
+  .border-l-4 { border-left-width: 4px; }
+  .border-white\/10 { border-color: rgba(255,255,255,0.1); }
+  .border-white\/15 { border-color: rgba(255,255,255,0.15); }
+  .border-white\/20 { border-color: rgba(255,255,255,0.2); }
+  .border-white\/25 { border-color: rgba(255,255,255,0.25); }
+  .border-white\/30 { border-color: rgba(255,255,255,0.3); }
+  .border-slate-100 { border-color: #f1f5f9; }
+  .border-slate-200 { border-color: #e2e8f0; }
+  .border-slate-300 { border-color: #cbd5e1; }
+  .border-amber-200 { border-color: #fde68a; }
+  .border-amber-200\/80 { border-color: rgba(253,230,138,0.8); }
+  .border-amber-300 { border-color: #fcd34d; }
+  .border-amber-300\/30 { border-color: rgba(252,211,77,0.3); }
+  .border-amber-300\/40 { border-color: rgba(252,211,77,0.4); }
+  .border-amber-400 { border-color: #fbbf24; }
+  .border-amber-400\/40 { border-color: rgba(251,191,36,0.4); }
+  .border-amber-400\/50 { border-color: rgba(251,191,36,0.5); }
+  .border-amber-400\/70 { border-color: rgba(251,191,36,0.7); }
+  .border-amber-500 { border-color: #f59e0b; }
+  .border-red-200 { border-color: #fecaca; }
+  .border-red-500\/60 { border-color: rgba(239,68,68,0.6); }
+  .border-natal-red\/30 { border-color: rgba(185,28,28,0.3); }
+  .border-emerald-200 { border-color: #a7f3d0; }
+  .border-emerald-300 { border-color: #6ee7b7; }
+  .border-emerald-400\/30 { border-color: rgba(52,211,153,0.3); }
+  .border-emerald-500 { border-color: #10b981; }
+  .border-emerald-600 { border-color: #059669; }
+  .border-sky-200 { border-color: #bae6fd; }
+  .border-sky-300 { border-color: #7dd3fc; }
+  .border-indigo-200 { border-color: #c7d2fe; }
+
+  .rounded-md { border-radius: 0.375rem; }
+  .rounded-lg { border-radius: 0.5rem; }
+  .rounded-xl { border-radius: 0.75rem; }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-3xl { border-radius: 1.5rem; }
+  .rounded-full { border-radius: 9999px; }
+  .rounded-t-lg { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
+  .rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+
+  .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); }
+  .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1); }
+  .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); }
+  .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+  .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+  .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05); }
+  .drop-shadow { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)) drop-shadow(0 1px 1px rgba(0,0,0,0.06)); }
+  .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .opacity-50 { opacity: 0.5; }
+  .origin-bottom-right { transform-origin: bottom right; }
+  .transform { transform: translateZ(0); }
+  .scale-\[1\.03\] { transform: scale(1.03); }
+  .transition { transition: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform 150ms cubic-bezier(0.4,0,0.2,1); }
+  .transition-all { transition: all 150ms cubic-bezier(0.4,0,0.2,1); }
+  .transition-transform { transition: transform 150ms cubic-bezier(0.4,0,0.2,1); }
+  .duration-200 { transition-duration: 200ms; }
+  .duration-300 { transition-duration: 300ms; }
+  .duration-500 { transition-duration: 500ms; }
+
+  .hover\:bg-white\/20:hover { background-color: rgba(255,255,255,0.2); }
+  .hover\:bg-white\/25:hover { background-color: rgba(255,255,255,0.25); }
+  .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+  .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+  .hover\:bg-slate-700:hover { background-color: #334155; }
+  .hover\:bg-amber-100:hover { background-color: #fef3c7; }
+  .hover\:bg-amber-300:hover { background-color: #fcd34d; }
+  .hover\:bg-amber-700:hover { background-color: #b45309; }
+  .hover\:bg-emerald-200:hover { background-color: #a7f3d0; }
+  .hover\:bg-natal-greenMid:hover { background-color: #166534; }
+  .hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+  .hover\:border-amber-400:hover { border-color: #fbbf24; }
+  .hover\:border-sky-500:hover { border-color: #0ea5e9; }
+  .hover\:text-white:hover { color: #ffffff; }
+  .hover\:text-amber-200:hover { color: #fde68a; }
+  .hover\:text-slate-800:hover { color: #1e293b; }
+  .hover\:text-natal-redDark:hover { color: #7F1D1D; }
+  .hover\:from-amber-300:hover { --tw-gradient-from: #fcd34d; --tw-gradient-to: rgba(252,211,77,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .hover\:to-amber-400:hover { --tw-gradient-to: #fbbf24; }
+  .group:hover .group-hover\:text-slate-600 { color: #475569; }
+  .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+  .focus\:border-amber-300:focus { border-color: #fcd34d; }
+  .focus\:border-natal-red:focus { border-color: #B91C1C; }
+  .active\:scale-95:active { transform: scale(0.95); }
+
+  @media (min-width: 640px) {
+    .sm\:flex { display: flex; }
+    .sm\:flex-row { flex-direction: row; }
+    .sm\:items-center { align-items: center; }
+    .sm\:justify-end { justify-content: flex-end; }
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sm\:gap-4 { gap: 1rem; }
+    .sm\:p-4 { padding: 1rem; }
+    .sm\:p-5 { padding: 1.25rem; }
+    .sm\:p-7 { padding: 1.75rem; }
+    .sm\:p-8 { padding: 2rem; }
+    .sm\:p-10 { padding: 2.5rem; }
+    .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .sm\:w-auto { width: auto; }
+    .sm\:max-w-sm { max-width: 24rem; }
+    .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+    .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  }
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .lg\:flex-row { flex-direction: row; }
+    .lg\:items-center { align-items: center; }
+    .lg\:justify-between { justify-content: space-between; }
+    .lg\:w-80 { width: 20rem; }
+  }
+
+  .math-font { font-family: 'Times New Roman', Georgia, serif; font-size: 1.15em; }
+  .radicand { border-top: 1.5px solid currentColor; padding: 0 3px 0 2px; display: inline-block; line-height: 1.1; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.1; }
+  .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+  .frac > span:last-child { padding: 0 3px; }
+
+  body.support-mode { letter-spacing: 0.015em; }
+  body.support-mode .challenge-panel p,
+  body.support-mode .challenge-panel label,
+  body.support-mode .challenge-panel span { line-height: 1.65; }
+  body.support-mode .dl54-scaffold { display: block !important; }
+
+  #village {
+    background: linear-gradient(180deg, #102b49, #315d70 65%, #e6f4f6 65%);
+    border: 1px solid #a8c9d6; border-radius: 26px; padding: 22px;
+    position: relative; overflow: hidden; color: white; margin-bottom: 20px;
+  }
+  #village h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 800; }
+  .village-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+  .village-grid button {
+    background: #fff; color: #183346; border: 2px solid #d5e4e9; border-radius: 18px;
+    padding: 12px 5px; min-height: 145px; box-shadow: 0 6px 0 #9ab6c3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .village-grid button:not(:disabled):hover { transform: translateY(-2px); }
+  .village-grid button:disabled { opacity: 0.65; cursor: not-allowed; }
+  .village-grid button[aria-current="true"] { border-color: #f6b93b; box-shadow: 0 0 0 3px #f6b93b; }
+  .village-grid button.done { border-color: #15803d; background: #ecfdf5; }
+  .village-grid svg { width: 72px; height: 65px; }
+  .village-grid small { font-size: 11px; font-weight: 700; }
+  .village-grid strong { font-size: 13px; }
+  #reward-note { color: #14354b; background: #fff9e7; padding: 12px; border-radius: 12px; margin-top: 18px; font-weight: 600; }
+  #diploma { border: 3px double #b88628; padding: 20px; text-align: center; background: #fffbeb; color: #14532d; margin: 0 0 18px; border-radius: 12px; }
+  #diploma strong { display: block; font-size: 26px; font-family: Georgia, serif; }
+
+  #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  body.no-effects #snow-canvas, body.no-effects #confetti-canvas { display: none !important; }
+  #mission-progress { accent-color: #fbbf24; width: 100%; height: 12px; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px) rotate(-3deg); }
+    40% { transform: translateX(10px) rotate(3deg); }
+    60% { transform: translateX(-8px) rotate(-2deg); }
+    80% { transform: translateX(8px) rotate(2deg); }
+  }
+  .animate-shake { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+    50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.85); }
+  }
+  .glow-gold { animation: pulseGlow 2.5s infinite; }
+
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  :focus-visible { outline: 3px solid #d97706 !important; outline-offset: 3px; }
+  .challenge-panel { scroll-margin-top: 16px; }
+
+  @media (max-width: 650px) {
+    .village-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .village-grid button:last-child { grid-column: span 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  @media print {
+    body * { visibility: hidden; }
+    #printable-report, #printable-report * { visibility: visible; }
+    #printable-report {
+      position: fixed; left: 0; top: 0; width: 100%;
+      background: white !important; color: black !important;
+      box-shadow: none !important; border: 2px solid #1E293B !important;
     }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-  </style>
+    #village, .no-print { display: none !important; }
+    body.diploma-only #printable-report > *:not(#diploma) { display: none !important; }
+  }
+</style>
 </head>
 <body class="bg-gradient-to-b from-slate-900 via-natal-green to-slate-900 text-slate-800 min-h-screen relative overflow-x-hidden selection:bg-amber-200 selection:text-natal-redDark">
 
-  <!-- Elemento de áudio MP3 com carregamento seguro (nunca bloqueia o jogo) -->
-  <audio id="bg-mp3" preload="none" loop playsinline></audio>
-
-  <!-- Canvas de Neve Suave -->
   <canvas id="snow-canvas"></canvas>
-
-  <!-- Canvas de Confettis para a Vitória -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
 
-  <!-- Contentor Principal -->
   <div class="relative z-10 max-w-5xl mx-auto px-4 py-6 sm:py-8">
 
-    <!-- CABEÇALHO FESTIVO -->
     <header class="bg-gradient-to-r from-natal-redDark via-natal-red to-natal-redDark text-white rounded-3xl shadow-2xl border-2 border-amber-400/50 p-5 sm:p-7 mb-6 relative overflow-hidden">
-      <!-- Decoração de fundo SVG -->
-      <svg class="absolute -right-8 -bottom-8 w-48 h-48 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+      <svg class="absolute -right-8 -bottom-8 w-48 h-48 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
         <polygon points="50,5 20,40 35,40 15,65 32,65 10,90 90,90 68,65 85,65 65,40 80,40"/>
         <rect x="44" y="90" width="12" height="10"/>
       </svg>
 
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 relative z-10">
-        <!-- Título e Narrativa -->
         <div class="flex items-start gap-4">
-          <!-- Ícone Árvore de Natal SVG -->
           <div class="bg-white/15 backdrop-blur-sm p-3 rounded-2xl border border-amber-300/40 shrink-0 hidden sm:flex items-center justify-center">
-            <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+            <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <polygon points="32,4 28,13 18,13 26,19 23,28 32,22 41,28 38,19 46,13 36,13" fill="#FBBF24"/>
               <polygon points="32,16 14,36 24,36 10,52 54,52 40,36 50,36" fill="#15803D"/>
               <rect x="27" y="52" width="10" height="9" rx="1" fill="#78350F"/>
@@ -183,7 +496,7 @@
           </div>
           <div>
             <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-amber-300/30 mb-2">
-              <span>🎄 Missão Matemática • 3.º Ciclo</span>
+              <span>🎄 Missão Matemática • 3.º Ciclo (9.º Ano)</span>
             </div>
             <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white drop-shadow">
               OPERAÇÃO NATAL: ESCAPE ROOM MATEMÁTICO
@@ -191,42 +504,63 @@
             <p class="text-red-100 text-sm sm:text-base mt-1.5 max-w-2xl leading-relaxed">
               O Grinch trancou os presentes! Resolve os 4 desafios passo a passo, regista o teu raciocínio e descobre o código de 4 dígitos para salvar o Natal.
             </p>
-            
-            <!-- Seletor de Diferenciação Pedagógica (Decreto-Lei n.º 54/2018) -->
-            <div class="mt-3 inline-flex flex-wrap items-center gap-2 bg-black/25 px-3 py-1.5 rounded-2xl border border-white/20">
-              <span class="text-xs font-semibold text-amber-200 flex items-center gap-1">
-                <span>🧭</span> Medidas de Suporte (DL n.º 54/2018):
-              </span>
-              <div class="inline-flex rounded-xl bg-black/30 p-0.5" role="group" aria-label="Modo de Apoio à Aprendizagem">
-                <button type="button" id="mode-standard-btn" onclick="setSupportMode(false)" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-white text-natal-redDark shadow">
-                  Modo Padrão
-                </button>
-                <button type="button" id="mode-guided-btn" onclick="setSupportMode(true)" class="px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white">
-                  Modo com Apoio Guiado
-                </button>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <div class="inline-flex flex-wrap items-center gap-2 bg-black/25 px-3 py-1.5 rounded-2xl border border-white/20">
+                <span class="text-xs font-semibold text-amber-200">🧭 Medidas de Suporte (DL n.º 54/2018):</span>
+                <div class="inline-flex rounded-xl bg-black/30 p-0.5" role="group" aria-label="Modo de Apoio à Aprendizagem">
+                  <button type="button" id="mode-standard-btn" onclick="setSupportMode(false)" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-white text-natal-redDark shadow">
+                    Modo Padrão
+                  </button>
+                  <button type="button" id="mode-guided-btn" onclick="setSupportMode(true)" class="px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white">
+                    Modo com Apoio Guiado
+                  </button>
+                </div>
+              </div>
+
+              <div id="telemetry-notice" class="text-xs text-amber-200/90 bg-black/20 border border-amber-300/25 rounded-2xl px-3 py-1.5 inline-flex items-center gap-1.5">
+                <span id="telemetry-dot">●</span>
+                <span id="telemetry-text">A verificar destino de registo...</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Painel de Equipa, Cronómetro, Áudio e Progresso -->
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 bg-black/25 backdrop-blur-md p-4 rounded-2xl border border-white/15 shrink-0">
-          <!-- Nome da Equipa / Aluno -->
-          <div class="flex items-center gap-2">
-            <label for="team-name" class="text-xs font-semibold text-amber-200 whitespace-nowrap">Equipa / Aluno:</label>
-            <input 
-              type="text" 
-              id="team-name" 
-              placeholder="Escreve o teu nome..." 
-              class="bg-white/15 text-white placeholder-red-200/70 text-sm px-3 py-1.5 rounded-xl border border-white/25 focus:outline-none focus:border-amber-300 w-full sm:w-44"
-            />
+        <div class="flex flex-col gap-3 bg-black/25 backdrop-blur-md p-4 rounded-2xl border border-white/15 shrink-0 w-full lg:w-80">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-200">Modalidade:</span>
+            <div class="inline-flex rounded-lg bg-black/30 p-0.5" role="group" aria-label="Modalidade de participação">
+              <button type="button" id="playmode-individual" onclick="setPlayMode('individual')" class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-300 text-slate-950 transition">Individual</button>
+              <button type="button" id="playmode-team" onclick="setPlayMode('team')" class="px-2.5 py-1 rounded-md text-xs font-bold text-amber-100 hover:text-white transition">Equipa</button>
+            </div>
           </div>
 
-          <div class="flex items-center justify-between gap-3 pt-1 border-t border-white/10">
-            <!-- Cronómetro -->
+          <div class="grid gap-2 text-xs text-white">
+            <div id="turma-badge" class="hidden items-center justify-between bg-amber-400/15 border border-amber-300/30 rounded-lg px-2.5 py-1 text-[11px] text-amber-200">
+              <span>Turma ativa:</span>
+              <strong id="turma-badge-value" class="font-mono text-white"></strong>
+            </div>
+
+            <div>
+              <label for="team-name" id="team-name-label" class="font-semibold text-amber-200 block mb-1">Nome / Código (ex.: Ana9A):</label>
+              <input type="text" id="team-name" placeholder="Ex.: Ana9A ou Nome do Aluno" maxlength="60" autocomplete="off"
+                class="bg-white/15 text-white placeholder-red-200/70 text-sm px-3 py-1.5 rounded-xl border border-white/25 focus:outline-none focus:border-amber-300 w-full" />
+            </div>
+
+            <div id="team-agents-box" class="hidden grid gap-1.5 pt-1">
+              <label for="agent1" class="text-amber-100">Agente 1 (ex.: Ana9A)</label>
+              <input id="agent1" maxlength="60" autocomplete="off" class="bg-white/15 border border-white/30 rounded-lg px-2.5 py-1.5 text-white" />
+              <label for="agent2" class="text-amber-100">Agente 2</label>
+              <input id="agent2" maxlength="60" autocomplete="off" class="bg-white/15 border border-white/30 rounded-lg px-2.5 py-1.5 text-white" />
+              <label for="agent3" class="text-amber-100">Agente 3 (facultativo)</label>
+              <input id="agent3" maxlength="60" autocomplete="off" class="bg-white/15 border border-white/30 rounded-lg px-2.5 py-1.5 text-white" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
             <div class="flex items-center gap-2">
-              <button id="timer-toggle" onclick="toggleTimer()" title="Pausar/Retomar cronómetro" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition text-amber-300">
-                <svg id="timer-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <button type="button" id="timer-toggle" onclick="toggleTimer()" title="Pausar/Retomar cronómetro" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition text-amber-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
               </button>
@@ -236,114 +570,104 @@
               </div>
             </div>
 
-            <!-- Controlo de Áudio -->
             <div class="flex items-center gap-1.5">
-              <button type="button" id="audio-toggle-btn" onclick="toggleAudio()" title="Ligar/Desligar efeitos sonoros" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-amber-200 transition flex items-center gap-1">
-                <span id="audio-icon">🔇</span>
-                <span id="audio-label">Som</span>
-              </button>
-              <button type="button" id="music-toggle-btn" onclick="toggleMusic()" title="Ligar/Desligar música de fundo (MP3 ou reserva)" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-red-100 transition flex items-center gap-1">
-                <span>🎵</span>
-                <span id="music-source-badge" class="hidden sm:inline text-[10px] opacity-90">MP3</span>
-              </button>
+              <button type="button" id="music-toggle" aria-pressed="false" title="Ativar música ambiente" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 text-xs">🔇 Música</button>
+              <input id="music-volume" aria-label="Volume da música" type="range" min="0" max="100" value="30" class="w-16" />
             </div>
+          </div>
 
-            <!-- Indicador dos 4 Dígitos Descobertos -->
-            <div>
-              <div class="text-[10px] uppercase tracking-wider text-amber-200 text-right mb-1">Código</div>
-              <div class="flex items-center gap-1.5" id="header-digits">
-                <span id="hd-1" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
-                <span id="hd-2" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
-                <span id="hd-3" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
-                <span id="hd-4" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
-              </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] uppercase tracking-wider text-amber-200">Código</span>
+            <div class="flex items-center gap-1.5" id="header-digits">
+              <span id="hd-1" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+              <span id="hd-2" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+              <span id="hd-3" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
+              <span id="hd-4" class="w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200">?</span>
             </div>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- NAVEGAÇÃO POR ABAS DOS DESAFIOS E CADEADO -->
-    <nav aria-label="Navegação dos Desafios" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
-      <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white text-natal-red border-2 border-amber-400">
-        <span class="w-6 h-6 rounded-full bg-natal-red text-white text-xs flex items-center justify-center font-bold" id="badge-1">1</span>
-        <span class="truncate">Presentes</span>
-      </button>
+    <div class="no-print mb-5 rounded-2xl bg-slate-950/70 border border-amber-300/30 p-4 text-white">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-2">
+        <div class="flex items-center gap-2">
+          <strong id="progress-label" aria-live="polite">Missão: 0 de 4 desafios concluídos</strong>
+          <span id="save-indicator" class="text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full hidden">✓ Guardado</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="effects-btn" class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-1.5 text-sm transition" aria-pressed="false" onclick="toggleEffects()">❄ Efeitos visuais</button>
+          <button type="button" class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-1.5 text-sm transition" onclick="confirmReset()">↻ Reiniciar</button>
+        </div>
+      </div>
+      <progress id="mission-progress" max="4" value="0" aria-label="Desafios concluídos"></progress>
+    </div>
 
-      <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent">
-        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold" id="badge-2">2</span>
-        <span class="truncate">Estrada Gelo</span>
-      </button>
+    <section id="village" class="no-print" aria-label="Mapa da aldeia">
+      <p style="color:#fde68a;font-weight:700;font-size:12px;letter-spacing:2px">POLO NORTE • MAPA DA MISSÃO</p>
+      <h2>A aldeia dos Guardiões</h2>
+      <p>Recupera as quatro chaves mágicas para libertar os presentes. Escolhe uma sala disponível.</p>
+      <div class="village-grid">
+        <button type="button" id="room-1" onclick="switchTab(1)">
+          <svg viewBox="0 0 100 85" aria-hidden="true"><path d="M12 38 L50 8 L88 38 V76 H12Z" fill="#b91c1c"/><path d="M5 39 L50 2 L95 39 L85 43 L50 15 L15 43Z" fill="#cfe8f3"/><rect x="39" y="48" width="22" height="28" rx="3" fill="#fcd68a"/><rect x="19" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><rect x="68" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><text x="50" y="40" text-anchor="middle" font-size="19">🎁</text><path d="M0 77 Q25 72 50 78 T100 77 V85 H0Z" fill="#dbeef4"/></svg>
+          <strong>Presentes</strong><small id="room-status-1"></small>
+        </button>
+        <button type="button" id="room-2" onclick="switchTab(2)">
+          <svg viewBox="0 0 100 85" aria-hidden="true"><path d="M12 38 L50 8 L88 38 V76 H12Z" fill="#0369a1"/><path d="M5 39 L50 2 L95 39 L85 43 L50 15 L15 43Z" fill="#cfe8f3"/><rect x="39" y="48" width="22" height="28" rx="3" fill="#fcd68a"/><rect x="19" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><rect x="68" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><text x="50" y="40" text-anchor="middle" font-size="19">❄</text><path d="M0 77 Q25 72 50 78 T100 77 V85 H0Z" fill="#dbeef4"/></svg>
+          <strong>Estrada de gelo</strong><small id="room-status-2"></small>
+        </button>
+        <button type="button" id="room-3" onclick="switchTab(3)">
+          <svg viewBox="0 0 100 85" aria-hidden="true"><path d="M12 38 L50 8 L88 38 V76 H12Z" fill="#7c3aed"/><path d="M5 39 L50 2 L95 39 L85 43 L50 15 L15 43Z" fill="#cfe8f3"/><rect x="39" y="48" width="22" height="28" rx="3" fill="#fcd68a"/><rect x="19" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><rect x="68" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><text x="50" y="40" text-anchor="middle" font-size="19">🛷</text><path d="M0 77 Q25 72 50 78 T100 77 V85 H0Z" fill="#dbeef4"/></svg>
+          <strong>Hangar do trenó</strong><small id="room-status-3"></small>
+        </button>
+        <button type="button" id="room-4" onclick="switchTab(4)">
+          <svg viewBox="0 0 100 85" aria-hidden="true"><path d="M12 38 L50 8 L88 38 V76 H12Z" fill="#166534"/><path d="M5 39 L50 2 L95 39 L85 43 L50 15 L15 43Z" fill="#cfe8f3"/><rect x="39" y="48" width="22" height="28" rx="3" fill="#fcd68a"/><rect x="19" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><rect x="68" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><text x="50" y="40" text-anchor="middle" font-size="19">★</text><path d="M0 77 Q25 72 50 78 T100 77 V85 H0Z" fill="#dbeef4"/></svg>
+          <strong>Oficina dos elfos</strong><small id="room-status-4"></small>
+        </button>
+        <button type="button" id="room-5" onclick="switchTab(5)">
+          <svg viewBox="0 0 100 85" aria-hidden="true"><path d="M12 38 L50 8 L88 38 V76 H12Z" fill="#a16207"/><path d="M5 39 L50 2 L95 39 L85 43 L50 15 L15 43Z" fill="#cfe8f3"/><rect x="39" y="48" width="22" height="28" rx="3" fill="#fcd68a"/><rect x="19" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><rect x="68" y="44" width="13" height="13" rx="2" fill="#fff1b8"/><text x="50" y="40" text-anchor="middle" font-size="19">🔒</text><path d="M0 77 Q25 72 50 78 T100 77 V85 H0Z" fill="#dbeef4"/></svg>
+          <strong>Cofre final</strong><small id="room-status-5"></small>
+        </button>
+      </div>
+      <div id="reward-note" role="status">🔑 Nenhuma chave recuperada. Começa na casa dos presentes!</div>
+    </section>
 
-      <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent">
-        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold" id="badge-3">3</span>
-        <span class="truncate">Trenó</span>
-      </button>
-
-      <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent">
-        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold" id="badge-4">4</span>
-        <span class="truncate">Oficina Elfos</span>
-      </button>
-
-      <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-md bg-amber-400 hover:bg-amber-300 text-slate-900 border-2 border-amber-200">
-        <span>🔐</span>
-        <span>Cadeado Final</span>
-      </button>
-    </nav>
-
-    <!-- ÁREA DE CONTEÚDO DOS DESAFIOS -->
     <main>
-
-      <!-- ========================================================= -->
-      <!-- DESAFIO 1: OS PRESENTES MISTERIOSOS                       -->
-      <!-- ========================================================= -->
       <section id="panel-1" class="challenge-panel bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-amber-200/80 p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-natal-red bg-red-50 px-3 py-1 rounded-full border border-red-200">Desafio 1 • Números Racionais e Irracionais</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">🎁 Os Presentes Misteriosos</h2>
           </div>
-          <button onclick="toggleHint(1)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+          <button type="button" onclick="toggleHint(1)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
             <span>💡</span> Pista Pedagógica
           </button>
         </div>
 
-        <!-- Apoio Visual DL 54/2018 (Visível no Modo com Apoio Guiado) -->
         <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
-          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
-            <span>📘</span> Lembrete de Apoio (Números Reais):
-          </div>
+          <div class="font-bold text-indigo-900 mb-1">📘 Lembrete de Apoio (Números Reais):</div>
           <ul class="list-disc ml-5 space-y-1">
-            <li><strong>Números Racionais (<span class="math-font">&#8474;</span>):</strong> números inteiros (ex.: &minus;4), frações, dízimas finitas (ex.: 2,5), dízimas infinitas periódicas (ex.: 0,(3)) e raízes quadradas exatas de quadrados perfeitos (ex.: <span class="math-font">&radic;<span class="radicand">25</span> = 5</span>).</li>
+            <li><strong>Números Racionais (<span class="math-font">&#8474;</span>):</strong> inteiros (ex.: &minus;4), frações, dízimas finitas (ex.: 2,5), dízimas infinitas periódicas (ex.: 0,(3)) e raízes quadradas exatas (ex.: <span class="math-font">&radic;<span class="radicand">25</span> = 5</span>).</li>
             <li><strong>Números Irracionais:</strong> dízimas infinitas não periódicas, como <span class="math-font">&pi;</span> e raízes quadradas de números naturais que não são quadrados perfeitos (ex.: <span class="math-font">&radic;<span class="radicand">3</span></span>).</li>
           </ul>
         </div>
 
-        <!-- Pista Desafio 1 -->
         <div id="hint-1" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
-          <strong>Pista dos Elfos:</strong> Verifica cada raiz quadrada: procura quais números têm raiz quadrada exata (<span class="math-font">5<sup>2</sup> = 25</span>). As restantes raízes quadradas (<span class="math-font">&radic;<span class="radicand">3</span></span>, <span class="math-font">&radic;<span class="radicand">12</span></span>, <span class="math-font">&radic;<span class="radicand">45</span></span>) e <span class="math-font">&pi;</span> não podem ser escritas como fração de números inteiros.
+          <strong>Pista dos Elfos:</strong> Procura quadrados perfeitos (1, 4, 9, 16, 25...). Uma raiz de um número natural que não seja quadrado perfeito é irracional.
         </div>
 
         <p class="text-slate-700 text-base mb-5 bg-sky-50/80 border border-sky-200 p-4 rounded-2xl">
-          <strong>Etapa 1 — Seleção:</strong> O Grinch baralhou as etiquetas! Clica apenas nos presentes com <strong>números irracionais</strong> para os carregar no trenó. Se clicares num racional por engano, recebe feedback imediato para compreenderes porquê.
+          <strong>Etapa 1 — Seleção:</strong> Clica apenas nos presentes com <strong>números irracionais</strong> para os carregar no trenó.
         </p>
 
-        <!-- Grelha Interativa de 9 Presentes -->
         <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto mb-4" id="gifts-grid"></div>
+        <div id="gift-live-feedback" aria-live="polite" class="hidden max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border transition-all"></div>
 
-        <!-- Feedback Formativo Instantâneo ao Clicar nos Presentes -->
-        <div id="gift-live-feedback" class="hidden max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border transition-all"></div>
-
-        <!-- Etapa 2 — Registo Guiado do Raciocínio -->
         <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 sm:p-5 mb-5">
-          <div class="font-bold text-slate-800 text-sm sm:text-base mb-3">
-            Etapa 2 — Registo do Raciocínio (Justifica porque ficaram de fora):
-          </div>
+          <div class="font-bold text-slate-800 text-sm sm:text-base mb-3">Etapa 2 — Registo do Raciocínio (Justifica porque ficaram de fora):</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
             <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-1.5">
-              <label for="just-1a" class="font-semibold text-slate-700">
-                1. Porque é que <span class="math-font font-bold">&radic;<span class="radicand">25</span></span> é um número racional?
-              </label>
+              <label for="just-1a" class="font-semibold text-slate-700">1. Porque é que <span class="math-font font-bold">&radic;<span class="radicand">25</span></span> é racional?</label>
               <select id="just-1a" class="p-2 rounded-lg border border-slate-300 bg-slate-50 focus:border-natal-red focus:outline-none">
                 <option value="">Seleciona a justificação...</option>
                 <option value="ok">Porque 25 é quadrado perfeito e √25 = 5 (número inteiro/racional).</option>
@@ -351,11 +675,8 @@
                 <option value="err2">Porque 25 é um número ímpar.</option>
               </select>
             </div>
-
             <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-1.5">
-              <label for="just-1b" class="font-semibold text-slate-700">
-                2. Porque é que <span class="math-font font-bold">0,(3)</span> é um número racional?
-              </label>
+              <label for="just-1b" class="font-semibold text-slate-700">2. Porque é que <span class="math-font font-bold">0,(3)</span> é racional?</label>
               <select id="just-1b" class="p-2 rounded-lg border border-slate-300 bg-slate-50 focus:border-natal-red focus:outline-none">
                 <option value="">Seleciona a justificação...</option>
                 <option value="err1">Porque tem infinitas casas decimais diferentes.</option>
@@ -366,7 +687,6 @@
           </div>
         </div>
 
-        <!-- Etapa 3 — Contador visual do Trenó e Resposta Final -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <span class="text-3xl">🛷</span>
@@ -375,61 +695,42 @@
               <div class="text-lg font-bold text-natal-green"><span id="selected-gifts-count">0</span> presente(s) selecionado(s)</div>
             </div>
           </div>
-
           <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 w-full sm:w-auto">
             <label for="ans-1" class="text-sm font-bold text-slate-700">Etapa 3 — Quantos são irracionais? (1.º Dígito):</label>
             <input type="number" id="ans-1" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-slate-300 focus:border-natal-red focus:outline-none bg-white" />
-            <button onclick="checkChallenge1()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
-              Validar Desafio 1
-            </button>
+            <button type="button" onclick="checkChallenge1()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">Validar Desafio 1</button>
           </div>
         </div>
 
-        <!-- Feedback Desafio 1 -->
-        <div id="feedback-1" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
-
-        <!-- Rodapé de navegação -->
+        <div id="feedback-1" aria-live="polite" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
         <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-          <button onclick="switchTab(2)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">
-            Próximo Desafio: Estrada de Gelo <span>&rarr;</span>
-          </button>
+          <button type="button" onclick="switchTab(2)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">Próximo Desafio: Estrada de Gelo <span>&rarr;</span></button>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- DESAFIO 2: A ESTRADA DE GELO (INTERVALOS)                 -->
-      <!-- ========================================================= -->
       <section id="panel-2" class="challenge-panel hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-sky-200 p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-sky-800 bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Desafio 2 • Intervalos de Números Reais</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">❄️ A Estrada de Gelo</h2>
           </div>
-          <button onclick="toggleHint(2)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+          <button type="button" onclick="toggleHint(2)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
             <span>💡</span> Pista Pedagógica
           </button>
         </div>
 
-        <!-- Apoio Visual DL 54/2018 -->
         <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
-          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
-            <span>📘</span> Lembrete de Apoio (Notação Portuguesa de Intervalos):
-          </div>
+          <div class="font-bold text-indigo-900 mb-1">📘 Lembrete de Apoio (Notação Portuguesa de Intervalos):</div>
           <ul class="list-disc ml-5 space-y-1">
-            <li><strong>Bola fechada (&bull;):</strong> o extremo pertence ao intervalo &rarr; parêntesis voltado para dentro (<span class="font-mono font-bold">[a, b]</span>).</li>
-            <li><strong>Bola aberta (&deg;):</strong> o extremo <u>não</u> pertence ao intervalo &rarr; parêntesis voltado para fora (<span class="font-mono font-bold">]a, b[</span>).</li>
-            <li><strong>Interseção (<span class="math-font">A &cap; B</span>):</strong> valores que pertencem simultaneamente a <span class="math-font">A</span> e a <span class="math-font">B</span>.</li>
-            <li><strong>Reunião (<span class="math-font">A &cup; B</span>):</strong> valores que pertencem a pelo menos um dos conjuntos (<span class="math-font">A</span> ou <span class="math-font">B</span>).</li>
+            <li><strong>Bola fechada (&bull;):</strong> o extremo pertence ao intervalo &rarr; <span class="font-mono font-bold">[a, b]</span>.</li>
+            <li><strong>Bola aberta (&deg;):</strong> o extremo <u>não</u> pertence ao intervalo &rarr; <span class="font-mono font-bold">]a, b[</span>.</li>
+            <li><strong>Interseção (<span class="math-font">A &cap; B</span>):</strong> zona comum a ambos os conjuntos.</li>
+            <li><strong>Reunião (<span class="math-font">A &cup; B</span>):</strong> toda a zona coberta por <span class="math-font">A</span> ou <span class="math-font">B</span>.</li>
           </ul>
         </div>
 
-        <!-- Pista Desafio 2 -->
         <div id="hint-2" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
-          <strong>Pista da Estrada de Gelo:</strong> Observa as linhas tracejadas verticais na reta numérica:
-          <ul class="list-disc ml-5 mt-1 space-y-1">
-            <li>A zona onde as duas barras (<span class="text-natal-red font-bold">A</span> e <span class="text-sky-700 font-bold">B</span>) se sobrepõem começa em <strong>1 (bola aberta)</strong> e termina em <strong>5 (bola aberta)</strong>.</li>
-            <li>Como 1 e 5 têm bola aberta, não entram na contagem dos números inteiros de <span class="math-font">A &cap; B</span>!</li>
-          </ul>
+          <strong>Pista dos Elfos:</strong> Na interseção, procura a zona onde as duas linhas se sobrepõem. Na reunião, junta todo o percurso desde o menor ao maior extremo.
         </div>
 
         <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 mb-6">
@@ -439,37 +740,28 @@
             <span class="mx-1">e</span>
             <span class="inline-block bg-white px-3 py-1 rounded-lg border border-sky-300 font-bold text-sky-700 math-font">B = ]1, 7]</span>
           </p>
-
-          <!-- Representação Visual SVG da Reta Numérica -->
           <div class="bg-white rounded-2xl p-3 sm:p-4 border border-sky-200 shadow-inner overflow-x-auto">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-semibold text-slate-500">Representação geométrica na reta real (<span class="text-natal-red font-bold">&bull; fechado</span> | <span class="text-sky-700 font-bold">&deg; aberto</span>):</span>
-              <button onclick="toggleHighlightIntersection()" id="btn-highlight-int" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1 rounded-lg transition">
-                👁️ Destacar A &cap; B na reta
-              </button>
+              <button type="button" onclick="toggleHighlightIntersection()" id="btn-highlight-int" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1 rounded-lg transition">👁️ Destacar A &cap; B na reta</button>
             </div>
             <svg viewBox="0 0 660 155" class="w-full min-w-[520px] h-auto select-none" aria-label="Reta numérica com intervalos A e B">
               <rect id="svg-int-zone" x="230" y="18" width="200" height="92" fill="#10B981" fill-opacity="0" rx="6" class="transition-all duration-300"/>
               <text id="svg-int-label" x="330" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857" opacity="0">Zona Comum (A ∩ B)</text>
-
               <line x1="80" y1="35" x2="80" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
               <line x1="230" y1="68" x2="230" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
               <line x1="430" y1="35" x2="430" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
               <line x1="530" y1="68" x2="530" y2="110" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>
-
               <text x="58" y="40" font-size="14" font-weight="bold" fill="#B91C1C">A</text>
               <line x1="80" y1="35" x2="430" y2="35" stroke="#B91C1C" stroke-width="5"/>
               <circle cx="80" cy="35" r="6" fill="#B91C1C" stroke="#B91C1C" stroke-width="2.5"/>
               <circle cx="430" cy="35" r="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"/>
-
               <text x="548" y="73" font-size="14" font-weight="bold" fill="#0369A1">B</text>
               <line x1="230" y1="68" x2="530" y2="68" stroke="#0369A1" stroke-width="5"/>
               <circle cx="230" cy="68" r="6" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5"/>
               <circle cx="530" cy="68" r="6" fill="#0369A1" stroke="#0369A1" stroke-width="2.5"/>
-
               <line x1="15" y1="110" x2="625" y2="110" stroke="#1E293B" stroke-width="2.5"/>
               <polygon points="625,110 615,105 615,115" fill="#1E293B"/>
-
               <g font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">
                 <line x1="30" y1="104" x2="30" y2="116" stroke="#1E293B" stroke-width="2"/><text x="30" y="135">-3</text>
                 <line x1="80" y1="104" x2="80" y2="116" stroke="#B91C1C" stroke-width="2.5"/><text x="80" y="135" fill="#B91C1C">-2</text>
@@ -488,46 +780,23 @@
           </div>
         </div>
 
-        <!-- Alíneas Interativas do Desafio 2 -->
         <div class="space-y-4">
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-bold text-slate-800">Etapa 1 — Interseção:</span>
-              <span class="math-font font-bold text-lg text-sky-900 ml-2">A &cap; B =</span>
-            </div>
+            <div><span class="font-bold text-slate-800">Etapa 1 — Interseção:</span> <span class="math-font font-bold text-lg text-sky-900 ml-2">A &cap; B =</span></div>
             <div class="flex items-center gap-2">
-              <select id="ans-2a-left" aria-label="Parêntesis esquerdo" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
-                <option value="">?</option>
-                <option value="[">[</option>
-                <option value="]">]</option>
-              </select>
-              <input type="text" id="ans-2a-val" placeholder="ex: 1, 5" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-sky-600 focus:outline-none" />
-              <select id="ans-2a-right" aria-label="Parêntesis direito" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
-                <option value="">?</option>
-                <option value="[">[</option>
-                <option value="]">]</option>
-              </select>
+              <select id="ans-2a-left" aria-label="Parêntesis esquerdo da interseção" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white"><option value="">?</option><option value="[">[</option><option value="]">]</option></select>
+              <input type="text" id="ans-2a-val" placeholder="ex.: a, b" aria-label="Extremos da interseção" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
+              <select id="ans-2a-right" aria-label="Parêntesis direito da interseção" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white"><option value="">?</option><option value="[">[</option><option value="]">]</option></select>
               <span id="status-2a" class="w-6 text-center font-bold"></span>
             </div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-bold text-slate-800">Etapa 2 — Reunião:</span>
-              <span class="math-font font-bold text-lg text-sky-900 ml-2">A &cup; B =</span>
-            </div>
+            <div><span class="font-bold text-slate-800">Etapa 2 — Reunião:</span> <span class="math-font font-bold text-lg text-sky-900 ml-2">A &cup; B =</span></div>
             <div class="flex items-center gap-2">
-              <select id="ans-2b-left" aria-label="Parêntesis esquerdo" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
-                <option value="">?</option>
-                <option value="[">[</option>
-                <option value="]">]</option>
-              </select>
-              <input type="text" id="ans-2b-val" placeholder="ex: -2, 7" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-sky-600 focus:outline-none" />
-              <select id="ans-2b-right" aria-label="Parêntesis direito" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white focus:border-sky-600 focus:outline-none">
-                <option value="">?</option>
-                <option value="[">[</option>
-                <option value="]">]</option>
-              </select>
+              <select id="ans-2b-left" aria-label="Parêntesis esquerdo da reunião" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white"><option value="">?</option><option value="[">[</option><option value="]">]</option></select>
+              <input type="text" id="ans-2b-val" placeholder="ex.: m, n" aria-label="Extremos da reunião" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
+              <select id="ans-2b-right" aria-label="Parêntesis direito da reunião" class="h-11 px-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-lg bg-white"><option value="">?</option><option value="[">[</option><option value="]">]</option></select>
               <span id="status-2b" class="w-6 text-center font-bold"></span>
             </div>
           </div>
@@ -541,7 +810,7 @@
               <button type="button" onclick="toggleIntChip(4)" id="chip-int-4" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">4</button>
               <button type="button" onclick="toggleIntChip(5)" id="chip-int-5" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition">5</button>
             </div>
-            <div id="chip-feedback-2" class="hidden mt-2 text-xs font-semibold text-amber-800 bg-amber-100/80 px-3 py-1.5 rounded-lg"></div>
+            <div id="chip-feedback-2" aria-live="polite" class="hidden mt-2 text-xs font-semibold text-amber-800 bg-amber-100/80 px-3 py-1.5 rounded-lg"></div>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -550,59 +819,45 @@
               <div class="text-xs font-semibold text-amber-800 mt-0.5">(Este resultado é o 2.º Dígito do cadeado)</div>
             </div>
             <div class="flex items-center gap-3">
-              <input type="number" id="ans-2c" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 focus:border-natal-red focus:outline-none bg-white" />
-              <button onclick="checkChallenge2()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
-                Validar Desafio 2
-              </button>
+              <input type="number" id="ans-2c" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 bg-white" />
+              <button type="button" onclick="checkChallenge2()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">Validar Desafio 2</button>
             </div>
           </div>
         </div>
 
-        <div id="feedback-2" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
-
+        <div id="feedback-2" aria-live="polite" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
         <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
-          <button onclick="switchTab(1)" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition">
-            <span>&larr;</span> Desafio Anterior
-          </button>
-          <button onclick="switchTab(3)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">
-            Próximo Desafio: O Trenó <span>&rarr;</span>
-          </button>
+          <button type="button" onclick="switchTab(1)" class="text-sm font-bold text-slate-500 hover:text-slate-800">&larr; Desafio Anterior</button>
+          <button type="button" onclick="switchTab(3)" class="text-sm font-bold text-natal-red hover:text-natal-redDark">Próximo Desafio: O Trenó &rarr;</button>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- DESAFIO 3: O TRENÓ DO PAI NATAL (INEQUAÇÕES)              -->
-      <!-- ========================================================= -->
       <section id="panel-3" class="challenge-panel hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-red-200 p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-natal-red bg-red-50 px-3 py-1 rounded-full border border-red-200">Desafio 3 • Inequações do 1.º Grau</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">🛷 O Trenó do Pai Natal</h2>
           </div>
-          <button onclick="toggleHint(3)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+          <button type="button" onclick="toggleHint(3)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
             <span>💡</span> Pista Pedagógica
           </button>
         </div>
 
         <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
-          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
-            <span>📘</span> Lembrete de Apoio (Resolução de Inequações):
-          </div>
+          <div class="font-bold text-indigo-900 mb-1">📘 Lembrete de Apoio (Resolução de Inequações):</div>
           <ul class="list-disc ml-5 space-y-1">
-            <li><strong>1.º Passo:</strong> Multiplica o número fora de parêntesis por todos os termos dentro de parêntesis (<span class="math-font">3 &times; x</span> e <span class="math-font">3 &times; (-2)</span>).</li>
-            <li><strong>2.º Passo:</strong> Passa os termos com <span class="math-font">x</span> para o 1.º membro e os termos independentes para o 2.º membro, trocando-lhes o sinal.</li>
-            <li><strong>3.º Passo:</strong> Como <span class="math-font">x &le; 6</span> inclui o valor 6, no intervalo usa-se parêntesis fechado: <span class="font-mono font-bold">]-&infin;, 6]</span>.</li>
+            <li><strong>1.º Passo:</strong> Aplica a propriedade distributiva em <span class="math-font">3(x &minus; 2)</span>.</li>
+            <li><strong>2.º Passo:</strong> Transpõe termos com <span class="math-font">x</span> para o 1.º membro e números para o 2.º membro, trocando os sinais.</li>
+            <li><strong>3.º Passo:</strong> Reduz termos semelhantes e divide pelo coeficiente de <span class="math-font">x</span>.</li>
           </ul>
         </div>
 
         <div id="hint-3" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
-          <strong>Pista de Resolução:</strong> Atenção à propriedade distributiva no 1.º membro: <span class="font-mono font-bold">3(x &minus; 2) = 3x &minus; 6</span> (não te esqueças de multiplicar o 3 também pelo &minus;2!).
+          <strong>Pista dos Elfos:</strong> Multiplica 3 por x e também 3 por &minus;2. Depois agrupa os termos semelhantes e divide ambos os membros por 2.
         </div>
 
         <div class="bg-red-50/70 border border-red-200 rounded-2xl p-5 mb-6 text-center">
-          <p class="text-slate-700 text-base mb-3">
-            <strong>Missão:</strong> Resolve a inequação em etapas para determinar a velocidade <span class="math-font font-bold">x</span> necessária para o trenó descolar:
-          </p>
+          <p class="text-slate-700 text-base mb-3"><strong>Missão:</strong> Resolve a inequação em etapas para determinar os valores reais de <span class="math-font font-bold">x</span>:</p>
           <div class="inline-block bg-white px-6 py-3 rounded-2xl border-2 border-natal-red/30 shadow-sm">
             <span class="math-font text-2xl sm:text-3xl font-bold text-slate-900">3(x &minus; 2) &le; x + 6</span>
           </div>
@@ -610,123 +865,106 @@
 
         <div class="space-y-4">
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-bold text-slate-800">Passo 1 — Desembaraçar parênteses:</span>
-              <div class="text-xs text-slate-500">Completa o 1.º membro após aplicar a propriedade distributiva.</div>
-            </div>
+            <div><span class="font-bold text-slate-800">Passo 1 — Desembaraçar parênteses:</span></div>
             <div class="flex items-center gap-2">
-              <input type="text" id="ans-3-step1" placeholder="ex: 3x - 6" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <input type="text" id="ans-3-step1" placeholder="ex.: ax + b" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
               <span class="math-font font-bold text-lg">&le; x + 6</span>
               <span id="status-3-step1" class="w-6 text-center font-bold"></span>
             </div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-bold text-slate-800">Passo 2 — Reduzir termos semelhantes:</span>
-              <div class="text-xs text-slate-500">Agrupa os termos com <span class="math-font">x</span> no 1.º membro e os números no 2.º membro.</div>
-            </div>
+            <div><span class="font-bold text-slate-800">Passo 2 — Transpor termos (sem reduzir):</span></div>
             <div class="flex items-center gap-2">
-              <input type="text" id="ans-3-step2a" placeholder="ex: 2x" class="w-20 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <input type="text" id="ans-3-trans-a" placeholder="ex.: ax + bx" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
               <span class="math-font font-bold text-lg">&le;</span>
-              <input type="number" id="ans-3-step2b" placeholder="?" class="w-20 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <input type="text" id="ans-3-trans-b" placeholder="ex.: c + d" class="w-28 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
+              <span id="status-3-trans" class="w-6 text-center font-bold"></span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><span class="font-bold text-slate-800">Passo 3 — Reduzir termos semelhantes:</span></div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="ans-3-step2a" placeholder="ex.: kx" class="w-20 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
+              <span class="math-font font-bold text-lg">&le;</span>
+              <input type="number" id="ans-3-step2b" placeholder="?" class="w-20 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
               <span id="status-3-step2" class="w-6 text-center font-bold"></span>
             </div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-bold text-slate-800">Passo 3 — Condição simplificada:</span>
-            </div>
+            <div><span class="font-bold text-slate-800">Passo 4 — Condição simplificada:</span></div>
             <div class="flex items-center gap-2">
               <span class="math-font font-bold text-lg">x</span>
-              <select id="ans-3a-op" aria-label="Sinal de desigualdade" class="h-11 px-3 rounded-xl border-2 border-slate-300 font-bold text-lg bg-white focus:border-natal-red focus:outline-none">
-                <option value="">?</option>
-                <option value="<">&lt;</option>
-                <option value="<=">&le;</option>
-                <option value=">">&gt;</option>
-                <option value=">=">&ge;</option>
+              <select id="ans-3a-op" aria-label="Sinal de desigualdade" class="h-11 px-3 rounded-xl border-2 border-slate-300 font-bold text-lg bg-white">
+                <option value="">?</option><option value="<">&lt;</option><option value="<=">&le;</option><option value=">">&gt;</option><option value=">=">&ge;</option>
               </select>
-              <input type="number" id="ans-3a-num" placeholder="?" class="w-20 h-11 text-center font-mono font-bold text-lg rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <input type="number" id="ans-3a-num" placeholder="?" class="w-20 h-11 text-center font-mono font-bold text-lg rounded-xl border-2 border-slate-300 bg-white" />
               <span id="status-3a" class="w-6 text-center font-bold"></span>
             </div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span class="font-bold text-slate-800">Passo 4 — Conjunto-Solução (intervalo):</span>
+              <span class="font-bold text-slate-800">Passo 5 — Conjunto-Solução (intervalo):</span>
               <div class="mt-1 flex flex-wrap gap-1.5">
-                <button type="button" onclick="insertSymbol('ans-3b', ']-∞, ')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">]-&infin;, </button>
-                <button type="button" onclick="insertSymbol('ans-3b', '+∞[')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">+&infin;[</button>
-                <button type="button" onclick="insertSymbol('ans-3b', ']')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">]</button>
-                <button type="button" onclick="insertSymbol('ans-3b', '[')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg shadow-sm">[</button>
+                <button type="button" onclick="insertSymbol('ans-3b', ']-∞, ')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg">]-&infin;, </button>
+                <button type="button" onclick="insertSymbol('ans-3b', '+∞[')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg">+&infin;[</button>
+                <button type="button" onclick="insertSymbol('ans-3b', ']')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg">]</button>
+                <button type="button" onclick="insertSymbol('ans-3b', '[')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg">[</button>
               </div>
             </div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-slate-700">C.S. =</span>
-              <input type="text" id="ans-3b" placeholder="ex: ]-∞, 6]" class="w-36 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-red focus:outline-none" />
+              <input type="text" id="ans-3b" placeholder="ex.: ]-∞, a]" class="w-36 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
               <span id="status-3b" class="w-6 text-center font-bold"></span>
             </div>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span class="font-bold text-slate-800">Passo 5 — Qual é o maior número inteiro que verifica a inequação?</span>
+              <span class="font-bold text-slate-800">Passo 6 — Maior número inteiro que verifica a inequação?</span>
               <div class="text-xs font-semibold text-amber-800 mt-0.5">(Este resultado é o 3.º Dígito do cadeado)</div>
             </div>
             <div class="flex items-center gap-3">
-              <input type="number" id="ans-3c" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 focus:border-natal-red focus:outline-none bg-white" />
-              <button onclick="checkChallenge3()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
-                Validar Desafio 3
-              </button>
+              <input type="number" id="ans-3c" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 bg-white" />
+              <button type="button" onclick="checkChallenge3()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">Validar Desafio 3</button>
             </div>
           </div>
         </div>
 
-        <div id="feedback-3" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
-
+        <div id="feedback-3" aria-live="polite" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
         <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
-          <button onclick="switchTab(2)" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition">
-            <span>&larr;</span> Desafio Anterior
-          </button>
-          <button onclick="switchTab(4)" class="inline-flex items-center gap-2 text-sm font-bold text-natal-red hover:text-natal-redDark transition">
-            Próximo Desafio: Oficina dos Elfos <span>&rarr;</span>
-          </button>
+          <button type="button" onclick="switchTab(2)" class="text-sm font-bold text-slate-500 hover:text-slate-800">&larr; Desafio Anterior</button>
+          <button type="button" onclick="switchTab(4)" class="text-sm font-bold text-natal-red hover:text-natal-redDark">Próximo Desafio: Oficina dos Elfos &rarr;</button>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- DESAFIO 4: A OFICINA DOS ELFOS (POLINÓMIOS)               -->
-      <!-- ========================================================= -->
       <section id="panel-4" class="challenge-panel hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-emerald-200 p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-natal-green bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Desafio 4 • Monómios e Polinómios</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">🧝 A Oficina dos Elfos</h2>
           </div>
-          <button onclick="toggleHint(4)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
+          <button type="button" onclick="toggleHint(4)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-300 transition">
             <span>💡</span> Pista Pedagógica
           </button>
         </div>
 
         <div class="dl54-scaffold hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5 text-sm text-indigo-950">
-          <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
-            <span>📘</span> Lembrete de Apoio (Subtração de Polinómios):
-          </div>
+          <div class="font-bold text-indigo-900 mb-1">📘 Lembrete de Apoio (Subtração de Polinómios):</div>
           <ul class="list-disc ml-5 space-y-1">
-            <li>O sinal menos antes de parêntesis transforma cada termo no seu simétrico: <span class="font-mono font-bold">&minus;(x&sup2; + x &minus; 4) = &minus;x&sup2; &minus; x + 4</span>.</li>
-            <li>Agrupa depois os monómios semelhantes: termos em <span class="math-font">x<sup>2</sup></span>, termos em <span class="math-font">x</span> e termos independentes.</li>
+            <li>Subtrair um polinómio equivale a somar o seu simétrico (trocar o sinal a todos os termos).</li>
+            <li>Agrupa os monómios semelhantes pelo grau (<span class="math-font">x<sup>2</sup></span>, <span class="math-font">x</span> e termo independente).</li>
           </ul>
         </div>
 
         <div id="hint-4" class="hidden bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-2xl mb-5 text-sm leading-relaxed">
-          <strong>Pista da Oficina:</strong> Ao calcular <span class="math-font">P(x) &minus; Q(x)</span>, verifica cuidadosamente os sinais de <span class="math-font">&minus;Q(x)</span>: o termo <span class="math-font">+x</span> passa a <span class="math-font">&minus;x</span> e o termo <span class="math-font">&minus;4</span> passa a <span class="math-font">+4</span>.
+          <strong>Pista dos Elfos:</strong> Escreve primeiro &minus;Q(x) trocando todos os sinais de Q(x). Podes usar <code>x²</code> ou <code>x^2</code>.
         </div>
 
         <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 mb-6">
-          <p class="text-slate-700 text-base mb-4">
-            <strong>Missão:</strong> Os elfos construíram dois brinquedos, descritos pelos seguintes polinómios:
-          </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
             <div class="bg-white p-3.5 rounded-xl border border-emerald-300 text-center shadow-sm">
               <span class="math-font text-xl font-bold text-slate-900">P(x) = 2x<sup>2</sup> &minus; 3x + 1</span>
@@ -740,16 +978,15 @@
         <div class="space-y-4">
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span class="font-bold text-slate-800">Passo 1 — Escreve o polinómio simétrico <span class="math-font">&minus;Q(x)</span>:</span>
-              <div class="text-xs text-slate-500">Troca os sinais a todos os termos de <span class="math-font">Q(x) = x<sup>2</sup> + x &minus; 4</span>.</div>
+              <span class="font-bold text-slate-800">Passo 1 — Polinómio simétrico <span class="math-font">&minus;Q(x)</span>:</span>
               <div class="mt-1 flex gap-1.5">
-                <button type="button" onclick="insertSymbol('ans-4-step1', 'x²')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x&sup2;</button>
-                <button type="button" onclick="insertSymbol('ans-4-step1', 'x')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x</button>
+                <button type="button" onclick="insertSymbol('ans-4-step1', 'x²')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">x&sup2;</button>
+                <button type="button" onclick="insertSymbol('ans-4-step1', 'x')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">x</button>
               </div>
             </div>
             <div class="flex items-center gap-2">
               <span class="math-font font-bold text-base">&minus;Q(x) =</span>
-              <input type="text" id="ans-4-step1" placeholder="ex: -x² - x + 4" class="w-40 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-green focus:outline-none" />
+              <input type="text" id="ans-4-step1" placeholder="ex.: ax² + bx + c" class="w-40 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
               <span id="status-4-step1" class="w-6 text-center font-bold"></span>
             </div>
           </div>
@@ -758,57 +995,43 @@
             <div>
               <span class="font-bold text-slate-800">Passo 2 — Calcula <span class="math-font">P(x) &minus; Q(x)</span> na forma reduzida:</span>
               <div class="mt-1 flex gap-1.5">
-                <button type="button" onclick="insertSymbol('ans-4a', 'x²')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x&sup2;</button>
-                <button type="button" onclick="insertSymbol('ans-4a', 'x')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg shadow-sm">x</button>
+                <button type="button" onclick="insertSymbol('ans-4a', 'x²')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">x&sup2;</button>
+                <button type="button" onclick="insertSymbol('ans-4a', 'x')" class="text-xs font-mono bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">x</button>
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <input type="text" id="ans-4a" placeholder="ex: x² - 4x + 5" class="w-44 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white focus:border-natal-green focus:outline-none" />
+              <input type="text" id="ans-4a" placeholder="ex.: ax² + bx + c" class="w-44 h-11 text-center font-mono font-bold text-base rounded-xl border-2 border-slate-300 bg-white" />
               <span id="status-4a" class="w-6 text-center font-bold"></span>
             </div>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span class="font-bold text-slate-800">Passo 3 — Qual é a soma dos coeficientes do polinómio obtido?</span>
+              <span class="font-bold text-slate-800">Passo 3 — Soma dos coeficientes do polinómio obtido?</span>
               <div class="text-xs font-semibold text-amber-800 mt-0.5">(Este resultado é o 4.º Dígito do cadeado)</div>
             </div>
             <div class="flex items-center gap-3">
-              <input type="number" id="ans-4b" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 focus:border-natal-red focus:outline-none bg-white" />
-              <button onclick="checkChallenge4()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">
-                Validar Desafio 4
-              </button>
+              <input type="number" id="ans-4b" min="0" max="9" placeholder="?" class="w-16 h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-300 bg-white" />
+              <button type="button" onclick="checkChallenge4()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-5 py-3 rounded-xl shadow transition">Validar Desafio 4</button>
             </div>
           </div>
         </div>
 
-        <div id="feedback-4" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
-
+        <div id="feedback-4" aria-live="polite" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
         <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
-          <button onclick="switchTab(3)" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition">
-            <span>&larr;</span> Desafio Anterior
-          </button>
-          <button onclick="switchTab(5)" class="inline-flex items-center gap-2 text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded-xl shadow transition">
-            Ir para o Cadeado Final 🔐
-          </button>
+          <button type="button" onclick="switchTab(3)" class="text-sm font-bold text-slate-500 hover:text-slate-800">&larr; Desafio Anterior</button>
+          <button type="button" onclick="switchTab(5)" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-sm font-bold px-4 py-2 rounded-xl shadow transition">Ir para o Cadeado Final 🔐</button>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SECÇÃO 5: CADEADO FINAL DO GRINCH                         -->
-      <!-- ========================================================= -->
       <section id="panel-5" class="challenge-panel hidden bg-gradient-to-b from-slate-900 to-slate-800 text-white rounded-3xl shadow-2xl border-2 border-amber-400/70 p-6 sm:p-10 text-center">
         <div id="lock-container" class="max-w-lg mx-auto">
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/20 px-4 py-1.5 rounded-full border border-amber-400/40 mb-3">
-            Cofre dos Presentes
-          </span>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/20 px-4 py-1.5 rounded-full border border-amber-400/40 mb-3">Cofre dos Presentes</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">O Cadeado Mágico do Grinch</h2>
-          <p class="text-slate-300 text-sm sm:text-base mb-8">
-            Introduz os 4 dígitos que descobriste nos desafios para libertar os presentes e salvar o Natal!
-          </p>
+          <p class="text-slate-300 text-sm sm:text-base mb-8">Introduz os 4 dígitos que descobriste nos desafios para libertar os presentes!</p>
 
           <div class="flex justify-center mb-6">
-            <svg id="padlock-svg" class="w-24 h-24 transition-transform duration-500" viewBox="0 0 80 80" fill="none">
+            <svg id="padlock-svg" class="w-24 h-24 transition-transform duration-500" viewBox="0 0 80 80" fill="none" aria-hidden="true">
               <path id="padlock-shackle" d="M24 36V24C24 15.1634 31.1634 8 40 8C48.8366 8 56 15.1634 56 24V36" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round" class="transition-transform duration-500 origin-bottom-right"/>
               <rect x="16" y="34" width="48" height="38" rx="8" fill="#D97706" stroke="#FBBF24" stroke-width="2.5"/>
               <circle cx="40" cy="50" r="5" fill="#451A03"/>
@@ -819,395 +1042,145 @@
           <div class="grid grid-cols-4 gap-3 sm:gap-4 max-w-xs sm:max-w-sm mx-auto mb-8">
             <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
               <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 1</span>
-              <button onclick="changeWheel(1, 1)" aria-label="Aumentar dígito 1" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
-              <div id="wheel-1" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
-              <button onclick="changeWheel(1, -1)" aria-label="Diminuir dígito 1" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+              <button type="button" onclick="changeWheel(1, 1)" aria-label="Aumentar dígito 1" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-1" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold my-1">0</div>
+              <button type="button" onclick="changeWheel(1, -1)" aria-label="Diminuir dígito 1" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
             </div>
-
             <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
               <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 2</span>
-              <button onclick="changeWheel(2, 1)" aria-label="Aumentar dígito 2" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
-              <div id="wheel-2" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
-              <button onclick="changeWheel(2, -1)" aria-label="Diminuir dígito 2" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+              <button type="button" onclick="changeWheel(2, 1)" aria-label="Aumentar dígito 2" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-2" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold my-1">0</div>
+              <button type="button" onclick="changeWheel(2, -1)" aria-label="Diminuir dígito 2" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
             </div>
-
             <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
               <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 3</span>
-              <button onclick="changeWheel(3, 1)" aria-label="Aumentar dígito 3" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
-              <div id="wheel-3" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
-              <button onclick="changeWheel(3, -1)" aria-label="Diminuir dígito 3" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+              <button type="button" onclick="changeWheel(3, 1)" aria-label="Aumentar dígito 3" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-3" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold my-1">0</div>
+              <button type="button" onclick="changeWheel(3, -1)" aria-label="Diminuir dígito 3" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
             </div>
-
             <div class="bg-slate-800 border-2 border-amber-400/50 rounded-2xl p-2 flex flex-col items-center shadow-lg">
               <span class="text-[10px] font-bold uppercase text-amber-300 mb-1">Dígito 4</span>
-              <button onclick="changeWheel(4, 1)" aria-label="Aumentar dígito 4" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
-              <div id="wheel-4" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold shadow-inner my-1">0</div>
-              <button onclick="changeWheel(4, -1)" aria-label="Diminuir dígito 4" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
+              <button type="button" onclick="changeWheel(4, 1)" aria-label="Aumentar dígito 4" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9650;</button>
+              <div id="wheel-4" class="w-12 h-14 bg-white text-slate-900 rounded-xl flex items-center justify-center font-mono text-3xl font-extrabold my-1">0</div>
+              <button type="button" onclick="changeWheel(4, -1)" aria-label="Diminuir dígito 4" class="w-full py-1 text-slate-400 hover:text-white font-bold text-lg">&#9660;</button>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button onclick="fillDiscoveredDigits()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline">
-              Preencher dígitos já validados
-            </button>
-          </div>
-
-          <button onclick="attemptUnlock()" class="mt-5 w-full sm:w-auto bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-900 font-display font-bold text-xl px-10 py-4 rounded-2xl shadow-xl glow-gold transition transform active:scale-95">
-            🔓 ABRIR CADEADO
-          </button>
-
-          <div id="lock-error-msg" class="hidden mt-6 bg-red-950/90 border border-red-500/60 text-red-200 p-4 rounded-2xl text-sm"></div>
+          <button type="button" onclick="fillDiscoveredDigits()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline mb-4 block mx-auto">Preencher dígitos já validados</button>
+          <button type="button" onclick="attemptUnlock()" class="w-full sm:w-auto bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-900 font-display font-bold text-xl px-10 py-4 rounded-2xl shadow-xl glow-gold transition transform active:scale-95">🔓 ABRIR CADEADO</button>
+          <div id="lock-error-msg" aria-live="polite" class="hidden mt-6 bg-red-950/90 border border-red-500/60 text-red-200 p-4 rounded-2xl text-sm"></div>
         </div>
 
-        <!-- ECRÃ DE VITÓRIA E RELATÓRIO FORMATIVO -->
         <div id="victory-screen" class="hidden max-w-2xl mx-auto py-2">
           <div id="printable-report" class="bg-gradient-to-b from-natal-cream to-white text-slate-800 rounded-3xl p-6 sm:p-8 border-4 border-amber-400 shadow-2xl text-left">
+            <div id="diploma">
+              <div style="font-size:38px">🏅</div>
+              <p style="letter-spacing:2px;font-size:12px">CERTIFICADO DE MISSÃO CUMPRIDA</p>
+              <strong>Guardião do Natal</strong>
+              <p id="diploma-name" style="font-size:20px;font-weight:700;margin:10px"></p>
+              <p>Recuperou as quatro chaves matemáticas e salvou o Natal.</p>
+              <p id="diploma-date" style="font-size:12px;margin-top:12px"></p>
+            </div>
             <div class="text-center border-b border-amber-200 pb-4 mb-5">
               <div class="text-4xl mb-2">🎄🎁✨</div>
-              <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-                Código Desbloqueado: 4 - 3 - 6 - 2
-              </span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold text-natal-red">
-                MISSÃO CUMPRIDA!
-              </h2>
-              <p class="text-sm sm:text-base font-semibold text-natal-green mt-1">
-                Cartão de Síntese Formativa • Operação Natal (9.º Ano)
-              </p>
+              <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-2">Código Desbloqueado: 4 - 3 - 6 - 2</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-natal-red">MISSÃO CUMPRIDA!</h2>
+              <p class="text-sm sm:text-base font-semibold text-natal-green mt-1">Cartão de Síntese Formativa • Operação Natal (3.º Ciclo — 9.º Ano)</p>
             </div>
-
             <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-              <div>
-                <div class="text-xs text-slate-500 font-semibold">Aluno(s) / Equipa</div>
-                <div id="cert-name" class="font-bold text-slate-900">Equipa de Salvadores do Natal</div>
-              </div>
-              <div>
-                <div class="text-xs text-slate-500 font-semibold">Modalidade de Trabalho</div>
-                <div id="cert-mode" class="font-bold text-indigo-800">Modo Padrão</div>
-              </div>
-              <div>
-                <div class="text-xs text-slate-500 font-semibold">Tempo Decorrido</div>
-                <div id="cert-time" class="font-mono font-bold text-natal-red">00:00</div>
-              </div>
+              <div><div class="text-xs text-slate-500 font-semibold">Aluno / Equipa</div><div id="cert-name" class="font-bold text-slate-900"></div></div>
+              <div><div class="text-xs text-slate-500 font-semibold">Apoio (DL n.º 54/2018)</div><div id="cert-mode" class="font-bold text-indigo-800"></div></div>
+              <div><div class="text-xs text-slate-500 font-semibold">Tempo Decorrido</div><div id="cert-time" class="font-mono font-bold text-natal-red"></div></div>
             </div>
-
             <div class="mb-5">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Registo Formativo por Domínio Matemático</h3>
               <div class="space-y-2 text-sm" id="domain-report-list"></div>
             </div>
-
             <div id="constructive-feedback-box" class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-2xl text-sm text-emerald-950 mb-6"></div>
-
             <div class="flex flex-wrap items-center justify-center gap-3 no-print">
-              <button onclick="window.print()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition inline-flex items-center gap-2">
-                <span>🖨️</span> Imprimir / Guardar PDF Formativo
-              </button>
-              <button onclick="resetGame()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">
-                🔄 Recomeçar Atividade
-              </button>
+              <button type="button" onclick="window.print()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition">🖨️ Imprimir / PDF Formativo</button>
+              <button type="button" onclick="printDiploma()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition">🏅 Imprimir Diploma</button>
+              <button type="button" onclick="exportResults()" class="bg-sky-800 hover:bg-sky-900 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition">📥 Exportar CSV</button>
+              <button type="button" onclick="confirmReset()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">🔄 Recomeçar</button>
             </div>
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- RODAPÉ DISCRETO COM ÁREA DO DOCENTE / SOLUCIONÁRIO -->
-    <footer class="mt-8 text-center text-xs text-slate-300/80 flex flex-col sm:flex-row items-center justify-between gap-3 px-2 no-print">
-      <div>Operação Natal: Escape Room Matemático • Recurso Pedagógico Interativo (9.º Ano)</div>
-      <div>
-        <button onclick="toggleTeacherModal()" class="text-slate-300 hover:text-amber-300 underline transition">
-          🔐 Área do Docente / Solucionário
-        </button>
-      </div>
-    </footer>
-
-  </div>
-
-  <!-- MODAL DA ÁREA DO DOCENTE / SOLUCIONÁRIO -->
-  <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="bg-white text-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl border-2 border-amber-400">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-        <h3 class="font-display text-xl font-bold text-natal-red">🎓 Área do Docente • Solucionário e Orientações</h3>
-        <button onclick="toggleTeacherModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl">&times;</button>
-      </div>
-
-      <div id="teacher-confirm-step">
-        <p class="text-sm text-slate-600 mb-4">
-          Esta área contém todas as soluções passo a passo, o código final do cadeado e notas de exploração pedagógica. Confirmas que pretendes aceder ao solucionário docente?
+    <!-- MODAL MODO PROFESSOR (GERADOR DE LINK PARA COLEGAS) -->
+    <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+      <div class="bg-white text-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+          <h2 id="teacher-modal-title" class="font-display text-xl font-bold text-slate-900">👩‍🏫 Modo Professor — Gerar Link da Turma</h2>
+          <button type="button" onclick="closeTeacherModal()" class="text-slate-500 hover:text-slate-900 font-bold text-lg px-2">✕</button>
+        </div>
+        <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+          Partilhe o seu Google Sheets modelo com os colegas (<em>Ficheiro &gt; Fazer uma cópia</em>). Depois de o colega publicar a Web App do Apps Script, basta preencher abaixo para gerar o link pronto para os alunos.
         </p>
-        <div class="flex justify-end gap-2">
-          <button onclick="toggleTeacherModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
-          <button onclick="revealTeacherSolutions()" class="px-4 py-2 rounded-xl text-sm font-bold bg-natal-red text-white hover:bg-natal-redDark">Sim, mostrar solucionário</button>
+        <div class="space-y-3 text-sm">
+          <div>
+            <label for="gen-turma" class="block font-semibold text-slate-700 mb-1">Turma (opcional)</label>
+            <input type="text" id="gen-turma" placeholder="Ex.: 9B" maxlength="20" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50" />
+          </div>
+          <div>
+            <label for="gen-api" class="block font-semibold text-slate-700 mb-1">URL /exec ou ID do Apps Script do colega (opcional)</label>
+            <input type="text" id="gen-api" placeholder="https://script.google.com/macros/s/.../exec ou ID" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs" />
+          </div>
+          <div>
+            <label for="gen-cod" class="block font-semibold text-slate-700 mb-1">Código de turma (opcional — não bloqueia turmas)</label>
+            <input type="text" id="gen-cod" placeholder="Ex.: 9B-NATAL" maxlength="30" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs" />
+          </div>
+          <div>
+            <label for="gen-output" class="block font-semibold text-slate-700 mb-1">Link gerado para os alunos</label>
+            <div class="flex gap-2">
+              <input type="text" id="gen-output" readonly class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 font-mono text-xs text-slate-900" />
+              <button type="button" onclick="copyGeneratedLink()" class="bg-natal-green hover:bg-natal-greenMid text-white font-bold px-4 py-2 rounded-xl text-xs shrink-0">Copiar</button>
+            </div>
+            <div id="gen-status" class="text-xs text-emerald-700 font-semibold mt-1.5 hidden">✓ Link copiado para a área de transferência!</div>
+          </div>
         </div>
-      </div>
-
-      <div id="teacher-content" class="hidden space-y-3 text-sm max-h-[68vh] overflow-y-auto pr-1">
-        <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200 text-indigo-950">
-          <div class="font-bold text-indigo-900">💡 Sugestão de Exploração em Sala de Aula:</div>
-          <p class="mt-1 text-xs leading-relaxed">
-            Ideal para trabalho a pares (45 a 50 minutos) no final do 1.º período. Alunos com medidas de suporte à aprendizagem (DL n.º 54/2018) podem ativar o <strong>Modo com Apoio Guiado</strong> no cabeçalho, garantindo autonomia sem estigma.
-          </p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <div class="font-bold text-natal-red">Desafio 1 — Números Reais (Dígito 1 = 4):</div>
-          <p class="text-slate-700 mt-1"><strong>Irracionais (4):</strong> &pi;, &radic;3, &radic;12 e &radic;45.<br/>
-          <strong>Racionais (5):</strong> &radic;25 = 5, 7/9, 0,(3) = 1/3, 2,5 e &minus;4.</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <div class="font-bold text-sky-800">Desafio 2 — Intervalos (Dígito 2 = 3):</div>
-          <p class="text-slate-700 mt-1">a) A &cap; B = ]1, 5[<br/>
-          b) A &cup; B = [&minus;2, 7]<br/>
-          c) Inteiros em ]1, 5[: 2, 3 e 4 (3 números inteiros).</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <div class="font-bold text-natal-red">Desafio 3 — Inequações (Dígito 3 = 6):</div>
-          <p class="text-slate-700 mt-1">3x &minus; 6 &le; x + 6 &hArr; 2x &le; 12 &hArr; <strong>x &le; 6</strong> | C.S. = <strong>]&minus;&infin;, 6]</strong> | Maior inteiro = <strong>6</strong>.</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <div class="font-bold text-natal-green">Desafio 4 — Polinómios (Dígito 4 = 2):</div>
-          <p class="text-slate-700 mt-1">&minus;Q(x) = &minus;x&sup2; &minus; x + 4 | P(x) &minus; Q(x) = <strong>x&sup2; &minus; 4x + 5</strong> | Soma dos coeficientes = <strong>2</strong>.</p>
-        </div>
-        <div class="p-3 bg-amber-100 rounded-xl border border-amber-300 text-center font-bold text-amber-950">
-          CÓDIGO FINAL DO CADEADO: <span class="font-mono text-lg">4 3 6 2</span>
+        <div class="mt-5 pt-3 border-t border-slate-100 flex justify-end">
+          <button type="button" onclick="closeTeacherModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-5 py-2 rounded-xl">Fechar</button>
         </div>
       </div>
     </div>
+
+    <footer class="mt-8 text-center text-xs text-slate-300/80 px-2 no-print space-y-2">
+      <div>Operação Natal: Escape Room Matemático • Recurso Pedagógico Interativo (3.º Ciclo — 9.º Ano)</div>
+      <div id="music-credits" class="text-[11px] text-slate-300/90">
+        Música: "Carol of the Bells (Dark Piano Version)" por Myuu (Nicolas Gasparini) —
+        <a href="https://thedarkpiano.com" target="_blank" rel="noopener noreferrer" class="underline text-amber-200 hover:text-amber-100">thedarkpiano.com</a>
+        | Licenciada sob CC BY 3.0
+      </div>
+      <div id="teacher-mode-wrap">
+        <button type="button" onclick="openTeacherModal()" class="underline text-amber-300 hover:text-amber-200 font-semibold">
+          👩‍🏫 Modo Professor (Gerar link para turma / colega)
+        </button>
+      </div>
+    </footer>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- LÓGICA JAVASCRIPT DA APLICAÇÃO                            -->
-  <!-- ========================================================= -->
   <script>
-    const state = {
-      discoveredDigits: { 1: null, 2: null, 3: null, 4: null },
-      wheels: { 1: 0, 2: 0, 3: 0, 4: 0 },
-      selectedGifts: new Set(),
-      selectedInts2: new Set(),
-      attempts: { 1: 0, 2: 0, 3: 0, 4: 0 },
-      hintsUsed: { 1: false, 2: false, 3: false, 4: false },
-      supportMode: false,
-      secondsElapsed: 0,
-      timerRunning: true,
-      highlightInt: false,
-      audioEnabled: false,
-      musicEnabled: false
-    };
+    const STORAGE_KEY = 'operacao_natal_v2_state';
+    const DEFAULT_TELEMETRY_URL = 'https://script.google.com/macros/s/AKfycbwjThkBrBY_-IPq04CW8O_selnvDtihFK3grKYAs27wWXrOhtLcevGoYI9MXWtdmcjs5g/exec';
 
-    // ---------------------------------------------------------
-    // MOTOR DE ÁUDIO: MP3 (audio/ambient.mp3 -> ambient.mp3)
-    // COM FALLBACK AUTOMÁTICO PARA SINTETIZADOR WEB AUDIO
-    // ---------------------------------------------------------
-    const MP3_SOURCES = ['audio/ambient.mp3', 'ambient.mp3'];
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawApi = (urlParams.get('api') || '').trim();
+    const matchExecUrl = rawApi.match(/^https:\/\/script\.google\.com\/macros\/s\/([A-Za-z0-9_-]{20,})\/exec$/);
+    const validApiId = matchExecUrl
+      ? matchExecUrl[1]
+      : (/^[A-Za-z0-9_-]{20,}$/.test(rawApi) ? rawApi : '');
+    const TURMA_URL = (urlParams.get('turma') || '').trim().slice(0, 20);
+    const COD_TURMA_URL = (urlParams.get('cod') || '').trim().slice(0, 30);
 
-    const audioEngine = {
-      ctx: null,
-      musicTimer: null,
-      noteIndex: 0,
-      mp3El: null,
-      mp3Index: 0,
-      mp3Available: true,
-      usingSynthFallback: false,
-      melody: [
-        659.25, 659.25, 659.25, 0,
-        659.25, 659.25, 659.25, 0,
-        659.25, 783.99, 523.25, 587.33,
-        659.25, 0, 0, 0,
-        698.46, 698.46, 698.46, 698.46,
-        698.46, 659.25, 659.25, 659.25,
-        659.25, 587.33, 587.33, 659.25,
-        587.33, 0, 783.99, 0
-      ],
+    const USING_CUSTOM_API = Boolean(validApiId);
+    const TELEMETRY_URL = USING_CUSTOM_API
+      ? `https://script.google.com/macros/s/${validApiId}/exec`
+      : DEFAULT_TELEMETRY_URL;
 
-      initMp3() {
-        if (this.mp3El) return;
-        this.mp3El = document.getElementById('bg-mp3');
-        if (!this.mp3El) return;
+    const ROOM_NAMES = ['Números reais', 'Intervalos', 'Inequações', 'Polinómios'];
 
-        this.mp3El.volume = 0.35;
-        this.mp3El.src = MP3_SOURCES[this.mp3Index];
-
-        this.mp3El.addEventListener('error', () => {
-          this.mp3Index++;
-          if (this.mp3Index < MP3_SOURCES.length) {
-            this.mp3El.src = MP3_SOURCES[this.mp3Index];
-            this.mp3El.load();
-            if (state.musicEnabled) {
-              this.mp3El.play().catch(() => {});
-            }
-          } else {
-            // Nenhum MP3 encontrado: ativa melodia de reserva sem erro visível
-            this.mp3Available = false;
-            this.usingSynthFallback = true;
-            updateAudioUI();
-            if (state.musicEnabled) {
-              this.startSynthMusic();
-            }
-          }
-        });
-      },
-
-      ensureContext() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-      },
-
-      playTone(freq, duration = 0.16, type = 'sine', volume = 0.08, delay = 0) {
-        if (!state.audioEnabled || !freq) return;
-        this.ensureContext();
-        if (!this.ctx) return;
-
-        const now = this.ctx.currentTime + delay;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + duration + 0.03);
-      },
-
-      sfxClick() { this.playTone(520, 0.06, 'triangle', 0.05); },
-      sfxSuccess() {
-        this.playTone(523.25, 0.14, 'triangle', 0.09, 0);
-        this.playTone(659.25, 0.14, 'triangle', 0.09, 0.11);
-        this.playTone(783.99, 0.28, 'triangle', 0.1, 0.22);
-      },
-      sfxWarning() {
-        this.playTone(330, 0.14, 'sine', 0.07, 0);
-        this.playTone(277.18, 0.2, 'sine', 0.07, 0.12);
-      },
-      sfxError() {
-        this.playTone(220, 0.18, 'sawtooth', 0.05, 0);
-        this.playTone(185, 0.24, 'sawtooth', 0.05, 0.14);
-      },
-      sfxUnlock() {
-        [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
-          this.playTone(n, 0.24, 'triangle', 0.11, idx * 0.12);
-        });
-      },
-
-      startSynthMusic() {
-        this.stopSynthMusic();
-        this.ensureContext();
-        this.musicTimer = setInterval(() => {
-          if (!state.musicEnabled) return;
-          const freq = this.melody[this.noteIndex % this.melody.length];
-          if (freq) {
-            this.ensureContext();
-            if (this.ctx) {
-              const now = this.ctx.currentTime;
-              const osc = this.ctx.createOscillator();
-              const gain = this.ctx.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(freq, now);
-              gain.gain.setValueAtTime(0.0001, now);
-              gain.gain.exponentialRampToValueAtTime(0.022, now + 0.02);
-              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-              osc.connect(gain);
-              gain.connect(this.ctx.destination);
-              osc.start(now);
-              osc.stop(now + 0.3);
-            }
-          }
-          this.noteIndex++;
-        }, 420);
-      },
-
-      stopSynthMusic() {
-        if (this.musicTimer) {
-          clearInterval(this.musicTimer);
-          this.musicTimer = null;
-        }
-      },
-
-      startMusic() {
-        this.initMp3();
-        this.stopSynthMusic();
-
-        if (this.mp3El && this.mp3Available) {
-          this.mp3El.play().then(() => {
-            this.usingSynthFallback = false;
-            updateAudioUI();
-          }).catch(() => {
-            // Se falhar (ex.: ficheiro ainda não existe no GitHub), usa o sintetizador
-            this.usingSynthFallback = true;
-            updateAudioUI();
-            this.startSynthMusic();
-          });
-        } else {
-          this.usingSynthFallback = true;
-          updateAudioUI();
-          this.startSynthMusic();
-        }
-      },
-
-      stopMusic() {
-        this.stopSynthMusic();
-        if (this.mp3El) {
-          this.mp3El.pause();
-        }
-      }
-    };
-
-    function updateAudioUI() {
-      const icon = document.getElementById('audio-icon');
-      const label = document.getElementById('audio-label');
-      const audioBtn = document.getElementById('audio-toggle-btn');
-      const musicBtn = document.getElementById('music-toggle-btn');
-      const badge = document.getElementById('music-source-badge');
-
-      if (state.audioEnabled) {
-        icon.textContent = '🔊';
-        label.textContent = 'Ligado';
-        audioBtn.className = "px-2.5 py-1.5 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 border border-emerald-300/60 text-xs font-bold text-white transition flex items-center gap-1";
-      } else {
-        icon.textContent = '🔇';
-        label.textContent = 'Som';
-        audioBtn.className = "px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-amber-200 transition flex items-center gap-1";
-      }
-
-      if (state.musicEnabled) {
-        musicBtn.className = "px-2.5 py-1.5 rounded-xl bg-amber-400/30 hover:bg-amber-400/40 border border-amber-300/60 text-xs font-semibold text-amber-100 transition flex items-center gap-1";
-        badge.textContent = audioEngine.usingSynthFallback ? 'Synth' : 'MP3';
-      } else {
-        musicBtn.className = "px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-red-100 transition flex items-center gap-1";
-        badge.textContent = 'MP3';
-      }
-    }
-
-    function toggleAudio() {
-      state.audioEnabled = !state.audioEnabled;
-      if (state.audioEnabled) {
-        audioEngine.ensureContext();
-        audioEngine.sfxClick();
-      }
-      updateAudioUI();
-    }
-
-    function toggleMusic() {
-      state.musicEnabled = !state.musicEnabled;
-      if (state.musicEnabled) {
-        audioEngine.startMusic();
-      } else {
-        audioEngine.stopMusic();
-      }
-      updateAudioUI();
-    }
-
-    // Dados dos 9 Presentes do Desafio 1
     const giftsData = [
       { id: 'g1', label: '√25', html: '<span class="math-font">&radic;<span class="radicand">25</span></span>', isIrrational: false, reason: '√25 = 5, que é um número inteiro e, portanto, racional (25 é um quadrado perfeito).', color: 'from-red-600 to-red-700' },
       { id: 'g2', label: '7/9', html: '<span class="frac"><span>7</span><span>9</span></span>', isIrrational: false, reason: '7/9 já está escrito na forma de fração de números inteiros, logo é um número racional.', color: 'from-emerald-600 to-emerald-700' },
@@ -1220,36 +1193,242 @@
       { id: 'g9', label: '-4', html: '<span class="math-font">&minus;4</span>', isIrrational: false, reason: '−4 é um número inteiro negativo, logo pertence ao conjunto dos números racionais.', color: 'from-red-600 to-red-700' }
     ];
 
-    document.addEventListener('DOMContentLoaded', () => {
-      renderGifts();
-      startTimer();
-      initSnow();
-      audioEngine.initMp3();
-      updateAudioUI();
-    });
+    const state = {
+      sessionId: 'ses_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36),
+      turma: '',
+      playMode: 'individual',
+      currentRoom: 1,
+      discoveredDigits: { 1: null, 2: null, 3: null, 4: null },
+      wheels: { 1: 0, 2: 0, 3: 0, 4: 0 },
+      selectedGifts: [],
+      selectedInts2: [],
+      attempts: { 1: 0, 2: 0, 3: 0, 4: 0 },
+      hintsUsed: { 1: false, 2: false, 3: false, 4: false },
+      tabSwitches: 0,
+      awaySeconds: 0,
+      lastAwayAt: null,
+      supportMode: false,
+      secondsElapsed: 0,
+      timerRunning: true,
+      highlightInt: false,
+      unlocked: false,
+      inputs: {}
+    };
 
-    function setSupportMode(enabled) {
-      audioEngine.sfxClick();
-      state.supportMode = enabled;
-      document.body.classList.toggle('support-mode', enabled);
-      const stdBtn = document.getElementById('mode-standard-btn');
-      const guiBtn = document.getElementById('mode-guided-btn');
-      if (enabled) {
-        guiBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-amber-300 text-slate-950 shadow";
-        stdBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white";
-      } else {
-        stdBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-white text-natal-redDark shadow";
-        guiBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white";
+    const FORM_IDS = [
+      'team-name', 'agent1', 'agent2', 'agent3',
+      'just-1a', 'just-1b', 'ans-1',
+      'ans-2a-left', 'ans-2a-val', 'ans-2a-right',
+      'ans-2b-left', 'ans-2b-val', 'ans-2b-right', 'ans-2c',
+      'ans-3-step1', 'ans-3-trans-a', 'ans-3-trans-b', 'ans-3-step2a', 'ans-3-step2b',
+      'ans-3a-op', 'ans-3a-num', 'ans-3b', 'ans-3c',
+      'ans-4-step1', 'ans-4a', 'ans-4b'
+    ];
+
+    function updateTelemetryNotice() {
+      const dot = document.getElementById('telemetry-dot');
+      const txt = document.getElementById('telemetry-text');
+      if (!dot || !txt) return;
+      dot.style.color = '#34d399';
+      txt.textContent = USING_CUSTOM_API
+        ? 'Registo ativo para a turma (ligação personalizada).'
+        : 'Registo ativo para a turma.';
+    }
+
+    function openTeacherModal() {
+      const modal = document.getElementById('teacher-modal');
+      const turmaIn = document.getElementById('gen-turma');
+      const apiIn = document.getElementById('gen-api');
+      const codIn = document.getElementById('gen-cod');
+      if (turmaIn && !turmaIn.value) turmaIn.value = TURMA_URL || state.turma || '';
+      if (apiIn && !apiIn.value && USING_CUSTOM_API) apiIn.value = validApiId;
+      if (codIn && !codIn.value && COD_TURMA_URL) codIn.value = COD_TURMA_URL;
+      updateGeneratedLink();
+      modal.classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.add('hidden');
+      document.getElementById('gen-status').classList.add('hidden');
+    }
+
+    function updateGeneratedLink() {
+      const turma = (document.getElementById('gen-turma').value || '').trim().slice(0, 20);
+      const raw = (document.getElementById('gen-api').value || '').trim();
+      const match = raw.match(/^https:\/\/script\.google\.com\/macros\/s\/([A-Za-z0-9_-]{20,})\/exec$/);
+      const apiId = match ? match[1] : (/^[A-Za-z0-9_-]{20,}$/.test(raw) ? raw : '');
+
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams();
+      const cod = (document.getElementById('gen-cod')?.value || '').trim().slice(0, 30);
+      if (turma) params.set('turma', turma);
+      if (apiId) params.set('api', apiId);
+      if (cod) params.set('cod', cod);
+      const qs = params.toString();
+      document.getElementById('gen-output').value = qs ? `${base}?${qs}` : base;
+    }
+
+    function copyGeneratedLink() {
+      const out = document.getElementById('gen-output');
+      if (!out.value) return;
+      navigator.clipboard?.writeText(out.value).catch(() => {});
+      out.select();
+      document.execCommand?.('copy');
+      document.getElementById('gen-status').classList.remove('hidden');
+    }
+
+    let lastSwitchSent = 0;
+    function recordAwayStart() {
+      if (state.unlocked) return;
+      if (state.lastAwayAt === null) {
+        state.tabSwitches += 1;
+        state.lastAwayAt = Date.now();
+        saveState();
+        const now = Date.now();
+        if (now - lastSwitchSent > 15000) {
+          lastSwitchSent = now;
+          sendTelemetry('saida_pagina');
+        }
+      }
+    }
+    function recordAwayEnd() {
+      if (state.lastAwayAt !== null) {
+        const delta = Math.max(0, Math.round((Date.now() - state.lastAwayAt) / 1000));
+        state.awaySeconds += delta;
+        state.lastAwayAt = null;
+        saveState();
       }
     }
 
-    function startTimer() {
-      setInterval(() => {
-        if (state.timerRunning) {
-          state.secondsElapsed++;
-          updateTimerDisplay();
+    let saveTimer = null;
+    function saveState() {
+      FORM_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) state.inputs[id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const badge = document.getElementById('save-indicator');
+        if (badge) {
+          badge.classList.remove('hidden');
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => badge.classList.add('hidden'), 1800);
         }
-      }, 1000);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        Object.assign(state, saved);
+        if (!Array.isArray(state.selectedGifts)) state.selectedGifts = [];
+        if (!Array.isArray(state.selectedInts2)) state.selectedInts2 = [];
+        if (saved.inputs) {
+          FORM_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && typeof saved.inputs[id] === 'string') el.value = saved.inputs[id];
+          });
+        }
+      } catch (e) {}
+    }
+
+    function sendTelemetry(eventType) {
+      if (!TELEMETRY_URL) return;
+      const nameEl = document.getElementById('team-name');
+      const displayName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Sem identificação';
+      const agents = state.playMode === 'team'
+        ? [1, 2, 3].map(i => {
+            const el = document.getElementById('agent' + i);
+            return el ? el.value.trim() : '';
+          }).filter(Boolean).join(' | ')
+        : displayName;
+
+      const payload = {
+        sessionId: state.sessionId,
+        turma: TURMA_URL || state.turma || '',
+        codigoTurma: COD_TURMA_URL || '',
+        evento: eventType || 'progresso',
+        modalidade: state.playMode === 'team' ? 'Equipa' : 'Individual',
+        nome: displayName,
+        agentes: agents,
+        apoioDL54: state.supportMode ? 'Guiado' : 'Padrão',
+        d1_tent: state.attempts[1],
+        d2_tent: state.attempts[2],
+        d3_tent: state.attempts[3],
+        d4_tent: state.attempts[4],
+        pistas: [1, 2, 3, 4].filter(n => state.hintsUsed[n]).map(n => 'D' + n).join(', ') || 'Nenhuma',
+        concluidos: Object.values(state.discoveredDigits).filter(v => v !== null).length,
+        tempo_s: state.secondsElapsed,
+        saidas_pagina: state.tabSwitches,
+        tempo_fora_s: state.awaySeconds,
+        cofreAberto: state.unlocked ? 'Sim' : 'Não'
+      };
+
+      try {
+        fetch(TELEMETRY_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function normMath(str) {
+      return String(str || '')
+        .trim().toLowerCase().replace(/\s+/g, '').replace(/[−–—]/g, '-')
+        .replace(/\^2/g, '²').replace(/,/g, ',').replace(/;/g, ',');
+    }
+
+    function parseStrictNumber(id) {
+      const val = document.getElementById(id).value.trim();
+      if (val === '') return NaN;
+      return Number(val.replace(',', '.'));
+    }
+
+    function setPlayMode(mode) {
+      state.playMode = mode;
+      const indBtn = document.getElementById('playmode-individual');
+      const teamBtn = document.getElementById('playmode-team');
+      const label = document.getElementById('team-name-label');
+      const input = document.getElementById('team-name');
+      const agentsBox = document.getElementById('team-agents-box');
+      if (mode === 'team') {
+        teamBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-300 text-slate-950 transition';
+        indBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-amber-100 hover:text-white transition';
+        label.textContent = 'Nome da equipa:';
+        input.placeholder = 'Ex.: Detetives do Natal';
+        agentsBox.classList.remove('hidden');
+      } else {
+        indBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-300 text-slate-950 transition';
+        teamBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-amber-100 hover:text-white transition';
+        label.textContent = 'Nome / Código (ex.: Ana9A):';
+        input.placeholder = 'Ex.: Ana9A ou Nome do Aluno';
+        agentsBox.classList.add('hidden');
+      }
+      saveState();
+    }
+
+    function setSupportMode(enabled) {
+      state.supportMode = !!enabled;
+      document.body.classList.toggle('support-mode', state.supportMode);
+      const stdBtn = document.getElementById('mode-standard-btn');
+      const guiBtn = document.getElementById('mode-guided-btn');
+      if (state.supportMode) {
+        guiBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-amber-300 text-slate-950 shadow';
+        stdBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white';
+      } else {
+        stdBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-white text-natal-redDark shadow';
+        guiBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-amber-100 hover:text-white';
+      }
+      saveState();
+    }
+
+    function toggleEffects() {
+      document.body.classList.toggle('no-effects');
+      document.getElementById('effects-btn').setAttribute('aria-pressed', document.body.classList.contains('no-effects'));
     }
 
     function updateTimerDisplay() {
@@ -1258,481 +1437,650 @@
       document.getElementById('timer-display').textContent = `${mins}:${secs}`;
     }
 
+    function startTimer() {
+      setInterval(() => {
+        if (state.timerRunning && !state.unlocked) {
+          state.secondsElapsed++;
+          updateTimerDisplay();
+          if (state.secondsElapsed % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
     function toggleTimer() {
-      audioEngine.sfxClick();
       state.timerRunning = !state.timerRunning;
       document.getElementById('timer-display').classList.toggle('opacity-50', !state.timerRunning);
     }
 
-    function switchTab(tabIndex) {
-      audioEngine.sfxClick();
-      document.querySelectorAll('.challenge-panel').forEach(panel => panel.classList.add('hidden'));
-      document.getElementById(`panel-${tabIndex}`).classList.remove('hidden');
+    function roomOpen(n) {
+      return n === 1 || Array.from({ length: n - 1 }, (_, i) => state.discoveredDigits[i + 1] !== null).every(Boolean);
+    }
 
-      for (let i = 1; i <= 5; i++) {
-        const btn = document.getElementById(`tab-btn-${i}`);
-        if (i === tabIndex) {
-          btn.className = i === 5
-            ? "tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-lg bg-amber-300 text-slate-950 border-2 border-white scale-[1.02]"
-            : "tab-btn active flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-lg bg-white text-natal-red border-2 border-amber-400 scale-[1.02]";
+    function refreshUI() {
+      const doneCount = Object.values(state.discoveredDigits).filter(v => v !== null).length;
+      document.getElementById('mission-progress').value = doneCount;
+      document.getElementById('progress-label').textContent = `Missão: ${doneCount} de 4 desafios concluídos`;
+      for (let i = 1; i <= 4; i++) {
+        const hd = document.getElementById(`hd-${i}`);
+        if (state.discoveredDigits[i] !== null) {
+          hd.textContent = state.discoveredDigits[i];
+          hd.className = 'w-7 h-8 rounded-lg bg-emerald-500 border border-emerald-200 flex items-center justify-center font-mono font-extrabold text-sm text-white shadow';
         } else {
-          btn.className = i === 5
-            ? "tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-2xl font-bold text-sm transition-all shadow-md bg-amber-400 hover:bg-amber-300 text-slate-900 border-2 border-amber-200"
-            : "tab-btn flex items-center justify-center gap-2 p-3 rounded-2xl font-semibold text-sm transition-all shadow-md bg-white/90 hover:bg-white text-slate-700 border-2 border-transparent";
+          hd.textContent = '?';
+          hd.className = 'w-7 h-8 rounded-lg bg-white/10 border border-white/30 flex items-center justify-center font-mono font-bold text-sm text-amber-200';
         }
+        document.getElementById(`wheel-${i}`).textContent = state.wheels[i];
+      }
+      for (let i = 1; i <= 5; i++) {
+        const b = document.getElementById(`room-${i}`);
+        const done = i < 5 && state.discoveredDigits[i] !== null;
+        b.disabled = !roomOpen(i);
+        b.classList.toggle('done', done);
+        b.setAttribute('aria-current', String(i === state.currentRoom));
+        document.getElementById(`room-status-${i}`).textContent = done ? '🔑 Chave recuperada' : roomOpen(i) ? 'Disponível' : '🔒 Bloqueado';
+      }
+      document.getElementById('reward-note').textContent = `🔑 ${doneCount} / 4 chaves recuperadas. ${doneCount === 4 ? 'O cofre está disponível!' : 'Resolve a próxima sala para avançar.'}`;
+      for (let n = 1; n <= 5; n++) {
+        const chip = document.getElementById(`chip-int-${n}`);
+        if (!chip) continue;
+        if (state.selectedInts2.includes(n)) {
+          chip.className = (n === 1 || n === 5)
+            ? 'px-3.5 py-2 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-900 font-mono font-bold text-base transition'
+            : 'px-3.5 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-mono font-bold text-base transition';
+        } else {
+          chip.className = 'px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition';
+        }
+      }
+      document.querySelectorAll('.challenge-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${state.currentRoom}`).classList.remove('hidden');
+      if (state.unlocked) {
+        document.getElementById('lock-container').classList.add('hidden');
+        document.getElementById('victory-screen').classList.remove('hidden');
+        generateFormativeReport();
       }
     }
 
+    function switchTab(tabIndex) {
+      if (!roomOpen(tabIndex)) {
+        document.getElementById('reward-note').textContent = '🔒 Valida a sala anterior para desbloquear este local.';
+        return;
+      }
+      state.currentRoom = tabIndex;
+      refreshUI();
+      saveState();
+      const target = document.getElementById(`panel-${tabIndex}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function toggleHint(num) {
-      audioEngine.sfxClick();
       const hint = document.getElementById(`hint-${num}`);
       hint.classList.toggle('hidden');
-      if (!hint.classList.contains('hidden')) state.hintsUsed[num] = true;
+      if (!hint.classList.contains('hidden')) {
+        state.hintsUsed[num] = true;
+        saveState();
+      }
     }
 
     function insertSymbol(inputId, symbol) {
-      audioEngine.sfxClick();
       const input = document.getElementById(inputId);
       input.value += symbol;
       input.focus();
+      saveState();
     }
 
     function setDiscoveredDigit(challengeNum, digit) {
       state.discoveredDigits[challengeNum] = digit;
-      const hd = document.getElementById(`hd-${challengeNum}`);
-      hd.textContent = digit;
-      hd.className = "w-7 h-8 rounded-lg bg-emerald-500 border border-emerald-200 flex items-center justify-center font-mono font-extrabold text-sm text-white shadow";
-
-      const badge = document.getElementById(`badge-${challengeNum}`);
-      badge.innerHTML = "&#10003;";
-      badge.className = "w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold";
-
       state.wheels[challengeNum] = digit;
-      document.getElementById(`wheel-${challengeNum}`).textContent = digit;
+      refreshUI();
+      saveState();
+      sendTelemetry('desafio_' + challengeNum + '_validado');
     }
 
     function renderGifts() {
       const grid = document.getElementById('gifts-grid');
       grid.innerHTML = '';
-
       giftsData.forEach(gift => {
-        const isSelected = state.selectedGifts.has(gift.id);
+        const isSelected = state.selectedGifts.includes(gift.id);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => toggleGift(gift.id);
         btn.className = `relative group rounded-2xl p-3 sm:p-4 transition-all duration-200 flex flex-col items-center justify-center border-2 ${
-          isSelected 
-            ? 'bg-emerald-50 border-emerald-500 shadow-lg scale-[1.03]' 
-            : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-amber-400 shadow-sm'
+          isSelected ? 'bg-emerald-50 border-emerald-500 shadow-lg scale-[1.03]' : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-amber-400 shadow-sm'
         }`;
-
         btn.innerHTML = `
           <div class="w-full h-3 rounded-t-lg bg-gradient-to-r ${gift.color} mb-2 relative flex justify-center">
             <span class="w-3 h-3 -mt-1.5 rounded-full border-2 border-amber-300 bg-amber-400"></span>
           </div>
-          <div class="bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-2.5 w-full text-center font-bold text-lg sm:text-xl text-slate-900 shadow-inner">
-            ${gift.html}
-          </div>
-          <div class="mt-2 text-[11px] font-bold ${isSelected ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600'}">
-            ${isSelected ? '🛷 No trenó!' : '+ Colocar no trenó'}
-          </div>
+          <div class="bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-2.5 w-full text-center font-bold text-lg sm:text-xl text-slate-900 shadow-inner">${gift.html}</div>
+          <div class="mt-2 text-[11px] font-bold ${isSelected ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600'}">${isSelected ? '🛷 No trenó!' : '+ Colocar no trenó'}</div>
         `;
         grid.appendChild(btn);
       });
-
-      document.getElementById('selected-gifts-count').textContent = state.selectedGifts.size;
+      document.getElementById('selected-gifts-count').textContent = state.selectedGifts.length;
     }
 
     function toggleGift(id) {
       const gift = giftsData.find(g => g.id === id);
       const liveFb = document.getElementById('gift-live-feedback');
-
-      if (state.selectedGifts.has(id)) {
-        audioEngine.sfxClick();
-        state.selectedGifts.delete(id);
+      const idx = state.selectedGifts.indexOf(id);
+      if (idx >= 0) {
+        state.selectedGifts.splice(idx, 1);
         liveFb.classList.add('hidden');
       } else {
-        state.selectedGifts.add(id);
+        state.selectedGifts.push(id);
         liveFb.classList.remove('hidden');
-        if (gift.isIrrational) {
-          audioEngine.sfxClick();
-          liveFb.className = "max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border bg-emerald-50 border-emerald-300 text-emerald-900";
-          liveFb.innerHTML = `✅ <strong>Boa escolha!</strong> ${gift.reason}`;
-        } else {
-          audioEngine.sfxWarning();
-          liveFb.className = "max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border bg-amber-50 border-amber-300 text-amber-950";
-          liveFb.innerHTML = `⚠️ <strong>Atenção ao rótulo (${gift.label}):</strong> ${gift.reason} Clica novamente para o retirar do trenó.`;
-        }
+        liveFb.className = gift.isIrrational
+          ? 'max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border bg-emerald-50 border-emerald-300 text-emerald-900'
+          : 'max-w-2xl mx-auto mb-6 p-3.5 rounded-2xl text-sm font-medium border bg-amber-50 border-amber-300 text-amber-950';
+        liveFb.innerHTML = gift.isIrrational
+          ? `✅ <strong>Boa escolha!</strong> ${gift.reason}`
+          : `⚠️ <strong>Atenção (${gift.label}):</strong> ${gift.reason} Clica novamente para o retirar.`;
       }
       renderGifts();
+      saveState();
     }
 
     function checkChallenge1() {
       state.attempts[1]++;
-      const ans = parseInt(document.getElementById('ans-1').value, 10);
+      const ans = parseStrictNumber('ans-1');
       const justA = document.getElementById('just-1a').value;
       const justB = document.getElementById('just-1b').value;
       const fb = document.getElementById('feedback-1');
       fb.classList.remove('hidden');
-
       const irrationalIds = giftsData.filter(g => g.isIrrational).map(g => g.id);
-      const selectedArray = Array.from(state.selectedGifts);
-      const exactMatch = irrationalIds.length === selectedArray.length && irrationalIds.every(id => state.selectedGifts.has(id));
-      const justOk = (justA === 'ok' && justB === 'ok');
-
-      if (ans === 4 && exactMatch && justOk) {
-        audioEngine.sfxSuccess();
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
-        fb.innerHTML = "🎉 <strong>Excelente raciocínio!</strong> Selecionaste os 4 números irracionais (&pi;, &radic;3, &radic;12 e &radic;45) e justificaste corretamente os casos de &radic;25 e 0,(3). Descobriste o <strong>1.º Dígito: 4</strong>!";
+      const exactMatch = irrationalIds.length === state.selectedGifts.length && irrationalIds.every(id => state.selectedGifts.includes(id));
+      if (ans === 4 && exactMatch && justA === 'ok' && justB === 'ok') {
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900';
+        fb.innerHTML = '🎉 <strong>Excelente raciocínio!</strong> Selecionaste os 4 números irracionais (&pi;, &radic;3, &radic;12 e &radic;45) e justificaste corretamente os racionais. Descobriste o <strong>1.º Dígito: 4</strong>!';
         setDiscoveredDigit(1, 4);
       } else {
-        audioEngine.sfxWarning();
-        let issues = [];
-        if (!exactMatch) issues.push("Etapa 1: verifica os presentes no trenó (devem ficar apenas &pi;, &radic;3, &radic;12 e &radic;45)");
-        if (!justOk) issues.push("Etapa 2: revê as justificações sobre porque é que &radic;25 e 0,(3) são racionais");
-        if (ans !== 4) issues.push("Etapa 3: conta o número total de etiquetas irracionais identificadas");
-
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
-        fb.innerHTML = `🧭 <strong>Análise Formativa — Quase lá!</strong> Rever os seguintes pontos:<ul class="list-disc ml-5 mt-1 space-y-1">${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
+        const issues = [];
+        if (!exactMatch) issues.push('Etapa 1: verifica os presentes no trenó (devem ficar apenas π, √3, √12 e √45).');
+        if (justA !== 'ok') issues.push('Etapa 2.1: revê a justificação de √25.');
+        if (justB !== 'ok') issues.push('Etapa 2.2: revê a justificação de 0,(3).');
+        if (ans !== 4) issues.push('Etapa 3: indica o total de etiquetas irracionais identificadas.');
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950';
+        fb.innerHTML = `🧭 <strong>Análise Formativa — Revê estes pontos:</strong><ul class="list-disc ml-5 mt-1 space-y-1">${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
+        saveState();
       }
     }
 
     function toggleHighlightIntersection() {
-      audioEngine.sfxClick();
       state.highlightInt = !state.highlightInt;
       document.getElementById('svg-int-zone').setAttribute('fill-opacity', state.highlightInt ? '0.18' : '0');
       document.getElementById('svg-int-label').setAttribute('opacity', state.highlightInt ? '1' : '0');
     }
 
     function toggleIntChip(num) {
-      const chip = document.getElementById(`chip-int-${num}`);
       const chipFb = document.getElementById('chip-feedback-2');
-
-      if (state.selectedInts2.has(num)) {
-        audioEngine.sfxClick();
-        state.selectedInts2.delete(num);
-        chip.className = "px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-mono font-bold text-base hover:border-sky-500 transition";
+      const idx = state.selectedInts2.indexOf(num);
+      if (idx >= 0) {
+        state.selectedInts2.splice(idx, 1);
         chipFb.classList.add('hidden');
       } else {
-        state.selectedInts2.add(num);
+        state.selectedInts2.push(num);
         if (num === 1 || num === 5) {
-          audioEngine.sfxWarning();
-          chip.className = "px-3.5 py-2 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-900 font-mono font-bold text-base transition";
           chipFb.classList.remove('hidden');
-          chipFb.innerHTML = `⚠️ <strong>Atenção ao extremo ${num}:</strong> No intervalo <span class="math-font">]1, 5[</span>, o extremo ${num} tem <strong>bola aberta</strong>, logo <strong>${num} não pertence</strong> à interseção!`;
+          chipFb.innerHTML = `⚠️ <strong>Atenção ao extremo ${num}:</strong> No intervalo ]1, 5[, o extremo ${num} tem bola aberta, logo não pertence à interseção.`;
         } else {
-          audioEngine.sfxClick();
-          chip.className = "px-3.5 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-mono font-bold text-base transition";
           chipFb.classList.add('hidden');
         }
       }
-    }
-
-    function normalizeIntervalNumbers(str) {
-      return str.replace(/\s+/g, '').replace(';', ',');
+      refreshUI();
+      saveState();
     }
 
     function checkChallenge2() {
       state.attempts[2]++;
       const leftA = document.getElementById('ans-2a-left').value;
-      const valA = normalizeIntervalNumbers(document.getElementById('ans-2a-val').value);
+      const valA = normMath(document.getElementById('ans-2a-val').value);
       const rightA = document.getElementById('ans-2a-right').value;
       const okA = (leftA === ']' && valA === '1,5' && rightA === '[');
-
       const leftB = document.getElementById('ans-2b-left').value;
-      const valB = normalizeIntervalNumbers(document.getElementById('ans-2b-val').value);
+      const valB = normMath(document.getElementById('ans-2b-val').value);
       const rightB = document.getElementById('ans-2b-right').value;
       const okB = (leftB === '[' && valB === '-2,7' && rightB === ']');
-
-      const chipsOk = (state.selectedInts2.size === 3 && state.selectedInts2.has(2) && state.selectedInts2.has(3) && state.selectedInts2.has(4));
-      const ansC = parseInt(document.getElementById('ans-2c').value, 10);
-      const okC = (ansC === 3);
-
+      const chipsOk = state.selectedInts2.length === 3 && [2, 3, 4].every(n => state.selectedInts2.includes(n));
+      const okC = (parseStrictNumber('ans-2c') === 3);
       document.getElementById('status-2a').innerHTML = okA ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
       document.getElementById('status-2b').innerHTML = okB ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
-
       const fb = document.getElementById('feedback-2');
       fb.classList.remove('hidden');
-
       if (okA && okB && chipsOk && okC) {
-        audioEngine.sfxSuccess();
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
-        fb.innerHTML = "🎉 <strong>Perfeito!</strong> Identificaste rigorosamente <span class='math-font'>A &cap; B = ]1, 5[</span>, <span class='math-font'>A &cup; B = [&minus;2, 7]</span> e os 3 números inteiros interiores (2, 3 e 4). Descobriste o <strong>2.º Dígito: 3</strong>!";
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900';
+        fb.innerHTML = '🎉 <strong>Perfeito!</strong> A &cap; B = ]1, 5[, A &cup; B = [&minus;2, 7] e os 3 inteiros são 2, 3 e 4. Descobriste o <strong>2.º Dígito: 3</strong>!';
         setDiscoveredDigit(2, 3);
       } else {
-        audioEngine.sfxWarning();
-        let tips = [];
-        if (!okA) tips.push("Etapa 1: verifica o intervalo de interseção ]1, 5[");
-        if (!okB) tips.push("Etapa 2: a reunião junta todo o percurso de &minus;2 a 7");
-        if (!chipsOk) tips.push("Etapa 3: seleciona apenas 2, 3 e 4");
-        if (!okC) tips.push("Etapa 4: indica o total de números inteiros selecionados");
-
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
-        fb.innerHTML = `🧭 <strong>Análise Formativa — Revê os seguintes passos:</strong><ul class="list-disc ml-5 mt-1 space-y-1">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+        const tips = [];
+        if (!okA) tips.push('Etapa 1: verifica a zona comum (1 a 5) e os parêntesis abertos ]1, 5[.');
+        if (!okB) tips.push('Etapa 2: a reunião vai desde -2 (fechado) até 7 (fechado): [-2, 7].');
+        if (!chipsOk) tips.push('Etapa 3: seleciona apenas os inteiros estritamente entre 1 e 5 (2, 3 e 4).');
+        if (!okC) tips.push('Etapa 4: conta quantos inteiros pertencem a A ∩ B.');
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950';
+        fb.innerHTML = `🧭 <strong>Análise Formativa — Revê estes passos:</strong><ul class="list-disc ml-5 mt-1 space-y-1">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+        saveState();
       }
     }
 
     function checkChallenge3() {
       state.attempts[3]++;
-      const rawStep1 = document.getElementById('ans-3-step1').value.replace(/\s+/g, '').replace(/−/g, '-').toLowerCase();
-      const okStep1 = (rawStep1 === '3x-6');
-
-      const rawStep2a = document.getElementById('ans-3-step2a').value.replace(/\s+/g, '').toLowerCase();
-      const numStep2b = parseInt(document.getElementById('ans-3-step2b').value, 10);
-      const okStep2 = (rawStep2a === '2x' && numStep2b === 12);
-
+      const s1 = normMath(document.getElementById('ans-3-step1').value);
+      const okStep1 = (s1 === '3x-6' || s1 === '-6+3x');
+      const transA = normMath(document.getElementById('ans-3-trans-a').value);
+      const transB = normMath(document.getElementById('ans-3-trans-b').value);
+      const okTrans = ['3x-x', '3x-1x', '-x+3x', '-1x+3x'].includes(transA) && ['6+6', '+6+6'].includes(transB);
+      const s2a = normMath(document.getElementById('ans-3-step2a').value);
+      const s2b = parseStrictNumber('ans-3-step2b');
+      const okStep2 = (s2a === '2x' && s2b === 12);
       const opA = document.getElementById('ans-3a-op').value;
-      const numA = parseInt(document.getElementById('ans-3a-num').value, 10);
+      const numA = parseStrictNumber('ans-3a-num');
       const okA = (opA === '<=' && numA === 6);
-
-      const rawB = document.getElementById('ans-3b').value.replace(/\s+/g, '').replace(';', ',').toLowerCase();
-      const okB = (rawB === ']-∞,6]' || rawB === ']-inf,6]' || rawB === ']-infinito,6]');
-
-      const ansC = parseInt(document.getElementById('ans-3c').value, 10);
-      const okC = (ansC === 6);
-
+      const rawB = normMath(document.getElementById('ans-3b').value);
+      const okB = ['[-∞,6]', ']-∞,6]', ']-inf,6]', ']-infinito,6]'].includes(rawB) && rawB.startsWith(']');
+      const okC = (parseStrictNumber('ans-3c') === 6);
       document.getElementById('status-3-step1').innerHTML = okStep1 ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
+      document.getElementById('status-3-trans').innerHTML = okTrans ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
       document.getElementById('status-3-step2').innerHTML = okStep2 ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
       document.getElementById('status-3a').innerHTML = okA ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
       document.getElementById('status-3b').innerHTML = okB ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
-
       const fb = document.getElementById('feedback-3');
       fb.classList.remove('hidden');
-
-      if (okStep1 && okStep2 && okA && okB && okC) {
-        audioEngine.sfxSuccess();
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
-        fb.innerHTML = "🎉 <strong>Trenó pronto a descolar!</strong> Descobriste o <strong>3.º Dígito: 6</strong>!";
+      if (okStep1 && okTrans && okStep2 && okA && okB && okC) {
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900';
+        fb.innerHTML = '🎉 <strong>Trenó pronto a descolar!</strong> x &le; 6, C.S. = ]&minus;&infin;, 6] e maior inteiro = 6. Descobriste o <strong>3.º Dígito: 6</strong>!';
         setDiscoveredDigit(3, 6);
       } else {
-        audioEngine.sfxWarning();
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
-        fb.innerHTML = "🧭 <strong>Análise Formativa:</strong> Verifica os passos assinalados (3x &minus; 6 &le; x + 6 &rarr; x &le; 6).";
+        const tips = [];
+        if (!okStep1) tips.push('Passo 1: aplica a propriedade distributiva em 3(x − 2) = 3x − 6.');
+        if (!okTrans) tips.push('Passo 2: agrupa sem reduzir (3x − x ≤ 6 + 6).');
+        if (!okStep2) tips.push('Passo 3: reduz os termos semelhantes (2x ≤ 12).');
+        if (!okA) tips.push('Passo 4: divide ambos os membros por 2 (x ≤ 6).');
+        if (!okB) tips.push('Passo 5: escreve o intervalo ]-∞, 6].');
+        if (!okC) tips.push('Passo 6: como 6 pertence ao conjunto-solução, qual é o maior inteiro?');
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950';
+        fb.innerHTML = `🧭 <strong>Análise Formativa — Verifica os passos assinalados:</strong><ul class="list-disc ml-5 mt-1 space-y-1">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+        saveState();
       }
+    }
+
+    function parsePolyTerms(raw) {
+      const s = normMath(raw).replace(/^\+/, '');
+      if (!s) return null;
+      const matches = s.match(/[+-]?[^+-]+/g);
+      if (!matches) return null;
+      let a = 0, b = 0, c = 0;
+      for (const term of matches) {
+        if (term.includes('x²')) {
+          const coef = term.replace('x²', '');
+          a += (coef === '' || coef === '+') ? 1 : (coef === '-' ? -1 : Number(coef));
+        } else if (term.includes('x')) {
+          const coef = term.replace('x', '');
+          b += (coef === '' || coef === '+') ? 1 : (coef === '-' ? -1 : Number(coef));
+        } else {
+          c += Number(term);
+        }
+      }
+      if ([a, b, c].some(Number.isNaN)) return null;
+      return { a, b, c };
     }
 
     function checkChallenge4() {
       state.attempts[4]++;
-      const rawStep1 = document.getElementById('ans-4-step1').value.replace(/\s+/g, '').replace(/\^2/g, '²').replace(/−/g, '-').toLowerCase();
-      const okStep1 = (rawStep1 === '-x²-x+4' || rawStep1 === '-1x²-1x+4');
-
-      const rawA = document.getElementById('ans-4a').value.replace(/\s+/g, '').replace(/\^2/g, '²').replace(/−/g, '-')
-        .toLowerCase();
-      const okA = (rawA === 'x²-4x+5' || rawA === '1x²-4x+5');
-
-      const ansB = parseInt(document.getElementById('ans-4b').value, 10);
-      const okB = (ansB === 2);
-
+      const p1 = parsePolyTerms(document.getElementById('ans-4-step1').value);
+      const okStep1 = p1 && p1.a === -1 && p1.b === -1 && p1.c === 4;
+      const p2 = parsePolyTerms(document.getElementById('ans-4a').value);
+      const okA = p2 && p2.a === 1 && p2.b === -4 && p2.c === 5;
+      const okB = (parseStrictNumber('ans-4b') === 2);
       document.getElementById('status-4-step1').innerHTML = okStep1 ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
       document.getElementById('status-4a').innerHTML = okA ? '<span class="text-emerald-600">&#10003;</span>' : '<span class="text-red-500">&#10007;</span>';
-
       const fb = document.getElementById('feedback-4');
       fb.classList.remove('hidden');
-
       if (okStep1 && okA && okB) {
-        audioEngine.sfxSuccess();
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900";
-        fb.innerHTML = "🎉 <strong>Fantástico!</strong> Descobriste o <strong>4.º Dígito: 2</strong>!";
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-900';
+        fb.innerHTML = '🎉 <strong>Fantástico!</strong> &minus;Q(x) = &minus;x&sup2; &minus; x + 4, P(x) &minus; Q(x) = x&sup2; &minus; 4x + 5 e 1 + (&minus;4) + 5 = 2. Descobriste o <strong>4.º Dígito: 2</strong>!';
         setDiscoveredDigit(4, 2);
       } else {
-        audioEngine.sfxWarning();
-        fb.className = "mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950";
-        fb.innerHTML = "🧭 <strong>Análise Formativa:</strong> Atenção aos sinais de &minus;Q(x) = &minus;x&sup2; &minus; x + 4.";
+        const tips = [];
+        if (!okStep1) tips.push('Passo 1: troca todos os sinais de Q(x) = x² + x − 4 para obter −x² − x + 4.');
+        if (!okA) tips.push('Passo 2: soma (2x² − 3x + 1) com (−x² − x + 4).');
+        if (!okB) tips.push('Passo 3: soma os coeficientes 1 + (−4) + 5.');
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-amber-100 border border-amber-300 text-amber-950';
+        fb.innerHTML = `🧭 <strong>Análise Formativa — Atenção aos sinais:</strong><ul class="list-disc ml-5 mt-1 space-y-1">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+        saveState();
       }
+    }
+
+    function getIdentity() {
+      const name = document.getElementById('team-name').value.trim();
+      if (state.playMode === 'individual') {
+        const displayName = name || 'Aluno(a) Individual';
+        return { mode: 'Individual', name: displayName, agents: [displayName] };
+      }
+      const agents = [1, 2, 3].map(i => document.getElementById(`agent${i}`).value.trim().replace(/\s+/g, '')).filter(Boolean);
+      if (!name || agents.length < 2) {
+        alert('No modo Equipa, indica o nome da equipa e pelo menos dois agentes (ou muda para o modo Individual no cabeçalho).');
+        return null;
+      }
+      if (new Set(agents.map(a => a.toLowerCase())).size !== agents.length) {
+        alert('Os identificadores dos agentes da equipa devem ser distintos.');
+        return null;
+      }
+      return { mode: 'Equipa', name, agents };
     }
 
     function changeWheel(wheelNum, delta) {
-      audioEngine.sfxClick();
       state.wheels[wheelNum] = (state.wheels[wheelNum] + delta + 10) % 10;
       document.getElementById(`wheel-${wheelNum}`).textContent = state.wheels[wheelNum];
+      saveState();
     }
 
     function fillDiscoveredDigits() {
-      audioEngine.sfxClick();
       for (let i = 1; i <= 4; i++) {
-        if (state.discoveredDigits[i] !== null) {
-          state.wheels[i] = state.discoveredDigits[i];
-          document.getElementById(`wheel-${i}`).textContent = state.wheels[i];
-        }
+        if (state.discoveredDigits[i] !== null) state.wheels[i] = state.discoveredDigits[i];
       }
+      refreshUI();
+      saveState();
     }
 
     function generateFormativeReport() {
-      const teamInput = document.getElementById('team-name').value.trim();
-      document.getElementById('cert-name').textContent = teamInput || 'Equipa de Salvadores do Natal';
-      document.getElementById('cert-mode').textContent = state.supportMode ? 'Modo com Apoio Guiado (DL n.º 54/2018)' : 'Modo Padrão';
+      const id = getIdentity() || { name: 'Aluno(a) Individual', agents: ['Aluno(a) Individual'] };
+      document.getElementById('cert-name').textContent = id.name;
+      document.getElementById('cert-mode').textContent = state.supportMode ? 'Apoio Guiado (DL 54/2018)' : 'Modo Padrão';
       document.getElementById('cert-time').textContent = document.getElementById('timer-display').textContent;
+      document.getElementById('diploma-name').textContent = id.agents.map(a => a.replace(/\d{1,2}[A-Z]$/i, '')).join(' · ');
+      document.getElementById('diploma-date').textContent = new Date().toLocaleDateString('pt-PT');
 
       const domains = [
         { num: 1, name: 'Números Reais (Racionais e Irracionais)' },
-        { num: 2, name: 'Intervalos de Números Reais (Interseção e Reunião)' },
+        { num: 2, name: 'Intervalos de Números Reais' },
         { num: 3, name: 'Inequações do 1.º Grau' },
         { num: 4, name: 'Operações com Polinómios' }
       ];
-
       const listEl = document.getElementById('domain-report-list');
       listEl.innerHTML = '';
-      let domainsToReview = [];
-
+      const toReview = [];
       domains.forEach(d => {
         const att = state.attempts[d.num];
         const hintTag = state.hintsUsed[d.num] ? ' • Pista consultada' : '';
-        let statusBadge = '';
-        if (att <= 1) {
-          statusBadge = `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Consolidado (1.ª tentativa${hintTag})</span>`;
-        } else {
-          statusBadge = `<span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Superado em ${att} tentativas${hintTag}</span>`;
-          domainsToReview.push(d.name);
-        }
+        const badge = att <= 1
+          ? `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Validado (1.ª tentativa${hintTag})</span>`
+          : `<span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Superado em ${att} tentativas${hintTag}</span>`;
+        if (att > 1) toReview.push(d.name);
         const row = document.createElement('div');
-        row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200";
-        row.innerHTML = `<div><span class="font-bold text-slate-800">Desafio ${d.num}:</span> <span class="text-slate-700">${d.name}</span></div><div>${statusBadge}</div>`;
+        row.className = 'flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200';
+        row.innerHTML = `<div><span class="font-bold text-slate-800">Desafio ${d.num}:</span> <span class="text-slate-700">${d.name}</span></div><div>${badge}</div>`;
         listEl.appendChild(row);
       });
-
-      const fbBox = document.getElementById('constructive-feedback-box');
-      fbBox.innerHTML = domainsToReview.length === 0
-        ? `<strong>Parecer Pedagógico:</strong> Excelente domínio dos conteúdos do 9.º ano!`
-        : `<strong>Parecer Pedagógico:</strong> Missão concluída! Revê: <strong>${domainsToReview.join('; ')}</strong>.`;
+      document.getElementById('constructive-feedback-box').innerHTML = toReview.length === 0
+        ? '<strong>Parecer Pedagógico:</strong> Validaste os quatro desafios com rigor logo na primeira tentativa. Excelente trabalho!'
+        : `<strong>Parecer Pedagógico:</strong> Missão concluída com persistência! Como sugestão de consolidação, revê os passos intermédios em: <strong>${toReview.join('; ')}</strong>.`;
     }
 
     function attemptUnlock() {
-      const code = `${state.wheels[1]}${state.wheels[2]}${state.wheels[3]}${state.wheels[4]}`;
       const errorBox = document.getElementById('lock-error-msg');
       const padlockSvg = document.getElementById('padlock-svg');
-
+      if (Object.values(state.discoveredDigits).some(d => d === null)) {
+        errorBox.classList.remove('hidden');
+        errorBox.textContent = 'Valida os quatro desafios antes de abrir o cadeado.';
+        return;
+      }
+      const code = `${state.wheels[1]}${state.wheels[2]}${state.wheels[3]}${state.wheels[4]}`;
       if (code === '4362') {
-        audioEngine.sfxUnlock();
+        state.unlocked = true;
         state.timerRunning = false;
         errorBox.classList.add('hidden');
         document.getElementById('padlock-shackle').style.transform = 'translateY(-10px) rotate(12deg)';
+        saveState();
+        sendTelemetry('cofre_aberto');
         setTimeout(() => {
-          document.getElementById('lock-container').classList.add('hidden');
-          document.getElementById('victory-screen').classList.remove('hidden');
-          generateFormativeReport();
-          launchConfetti();
-        }, 550);
+          refreshUI();
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) launchConfetti();
+        }, 500);
       } else {
-        audioEngine.sfxError();
         padlockSvg.classList.remove('animate-shake');
         void padlockSvg.offsetWidth;
         padlockSvg.classList.add('animate-shake');
         errorBox.classList.remove('hidden');
-        errorBox.innerHTML = `🔒 <strong>O código ${state.wheels[1]}-${state.wheels[2]}-${state.wheels[3]}-${state.wheels[4]} não abriu o cadeado!</strong>`;
+        errorBox.innerHTML = `🔒 <strong>O código ${state.wheels[1]}-${state.wheels[2]}-${state.wheels[3]}-${state.wheels[4]} não abriu o cadeado!</strong> Confirma os dígitos descobertos nos desafios.`;
       }
     }
 
-    function resetGame() {
-      audioEngine.sfxClick();
-      state.discoveredDigits = { 1: null, 2: null, 3: null, 4: null };
-      state.wheels = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      state.selectedGifts.clear();
-      state.selectedInts2.clear();
-      state.attempts = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      state.hintsUsed = { 1: false, 2: false, 3: false, 4: false };
-      state.secondsElapsed = 0;
-      state.timerRunning = true;
+    function printDiploma() { document.body.classList.add('diploma-only'); window.print(); }
+    window.addEventListener('afterprint', () => document.body.classList.remove('diploma-only'));
 
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById(`hd-${i}`).textContent = '?';
-        document.getElementById(`badge-${i}`).textContent = i;
-        document.getElementById(`wheel-${i}`).textContent = '0';
-        const fb = document.getElementById(`feedback-${i}`);
-        if (fb) fb.classList.add('hidden');
-      }
-      renderGifts();
-      document.getElementById('victory-screen').classList.add('hidden');
-      document.getElementById('lock-container').classList.remove('hidden');
-      switchTab(1);
+    function exportResults() {
+      const id = getIdentity();
+      if (!id) return;
+      const cell = v => '"' + String(v).replace(/^[=+@\-]/, "'$&").replace(/"/g, '""') + '"';
+      const rows = [
+        ['Modalidade', 'Nome/Equipa', 'Domínio', 'Tentativas', 'Pista consultada', 'Validado', 'Apoio DL54', 'Tempo (s)', 'Agentes', 'Cofre aberto', 'Data'],
+        ...ROOM_NAMES.map((domain, i) => [
+          id.mode, id.name, domain, state.attempts[i + 1],
+          state.hintsUsed[i + 1] ? 'Sim' : 'Não',
+          state.discoveredDigits[i + 1] !== null ? 'Sim' : 'Não',
+          state.supportMode ? 'Guiado' : 'Padrão',
+          state.secondsElapsed, id.agents.join(' | '),
+          state.unlocked ? 'Sim' : 'Não',
+          new Date().toLocaleDateString('pt-PT')
+        ])
+      ];
+      const url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `operacao-natal-${id.name.replace(/[^\p{L}\p{N}-]+/gu, '-')}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function toggleTeacherModal() {
-      audioEngine.sfxClick();
-      const modal = document.getElementById('teacher-modal');
-      modal.classList.toggle('hidden');
-      if (!modal.classList.contains('hidden')) {
-        document.getElementById('teacher-confirm-step').classList.remove('hidden');
-        document.getElementById('teacher-content').classList.add('hidden');
+    function confirmReset() {
+      if (confirm('Reiniciar a missão e apagar todo o progresso guardado?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
       }
-    }
-
-    function revealTeacherSolutions() {
-      audioEngine.sfxClick();
-      document.getElementById('teacher-confirm-step').classList.add('hidden');
-      document.getElementById('teacher-content').classList.remove('hidden');
     }
 
     function initSnow() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
-      let width = canvas.width = window.innerWidth;
-      let height = canvas.height = window.innerHeight;
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-      const flakes = Array.from({ length: 65 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.8 + 1,
-        speed: Math.random() * 0.9 + 0.3,
-        drift: Math.random() * 0.6 - 0.3
-      }));
-      function drawSnow() {
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+      const flakes = Array.from({ length: 60 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1, s: Math.random() * 0.9 + 0.3, d: Math.random() * 0.6 - 0.3 }));
+      (function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
         ctx.beginPath();
         for (const f of flakes) {
-          ctx.moveTo(f.x, f.y);
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          f.y += f.speed;
-          f.x += f.drift;
-          if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+          ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s; f.x += f.d;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0; if (f.x < 0) f.x = w;
         }
         ctx.fill();
-        requestAnimationFrame(drawSnow);
-      }
-      drawSnow();
+        requestAnimationFrame(draw);
+      })();
     }
 
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       canvas.classList.remove('hidden');
       const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const colors = ['#FBBF24', '#EF4444', '#10B981', '#38BDF8', '#FFFFFF'];
-      const pieces = Array.from({ length: 130 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        w: Math.random() * 9 + 5,
-        h: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: Math.random() * 3.5 + 2,
-        vx: Math.random() * 2 - 1,
-        angle: Math.random() * 360,
-        spin: Math.random() * 6 - 3
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 9 + 5, h: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2, vx: Math.random() * 2 - 1,
+        a: Math.random() * 360, sp: Math.random() * 6 - 3
       }));
       let frames = 0;
-      function animateConfetti() {
+      (function anim() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const p of pieces) {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.angle * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-          p.y += p.vy;
-          p.x += p.vx;
-          p.angle += p.spin;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.a * Math.PI) / 180);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          p.y += p.vy; p.x += p.vx; p.a += p.sp;
         }
-        frames++;
-        if (frames < 260) requestAnimationFrame(animateConfetti);
-        else canvas.classList.add('hidden');
-      }
-      animateConfetti();
+        if (++frames < 240) requestAnimationFrame(anim); else canvas.classList.add('hidden');
+      })();
     }
+
+    (() => {
+      const btn = document.getElementById('music-toggle'), vol = document.getElementById('music-volume');
+      const AUDIO_SRC = 'audio/ambient.mp3';
+      let audioEl = null, useFallback = false, fallbackReady = false;
+      let ctx, master, timer, playing = false, next = 0, beat = 0;
+      const chords = [[43,50,55,58],[43,50,55,58],[39,46,55,58],[38,45,54,60],[43,50,55,58],[41,48,53,57],[39,46,55,58],[38,45,54,60]];
+      const motifs = [[70,69,70,67,0,0]];
+
+      function initAudioElement() {
+        if (audioEl) return audioEl;
+        audioEl = new Audio(AUDIO_SRC);
+        audioEl.loop = true;
+        audioEl.preload = 'auto';
+        audioEl.controlsList = 'nodownload';
+        audioEl.volume = Number(vol.value) / 100;
+        audioEl.addEventListener('error', () => {
+          useFallback = true;
+          if (playing) {
+            startSynth();
+          }
+        });
+        return audioEl;
+      }
+
+      function tone(m, t, d, g, kind) {
+        if (!m) return;
+        const f = 440 * 2 ** ((m - 69) / 12);
+        const partials = kind === 'bell' ? [[1,1],[2.01,.22],[3,.08]] : [[1,1],[2,.13]];
+        for (const [r, a] of partials) {
+          const o = ctx.createOscillator(), e = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = f * r;
+          e.gain.setValueAtTime(0.0001, t);
+          e.gain.exponentialRampToValueAtTime(Math.max(0.0002, g * a), t + 0.01);
+          e.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(e); e.connect(master); o.start(t); o.stop(t + d + 0.02);
+        }
+      }
+      function schedule() {
+        if (next < ctx.currentTime - 0.3) next = ctx.currentTime + 0.05;
+        while (next < ctx.currentTime + 0.18) {
+          const i = beat % 6, c = chords[Math.floor(beat / 6) % 8], m = motifs[0][i];
+          if (m) tone(m, next, i === 0 ? 0.37 : 0.23, 0.085, 'bell');
+          if (i === 0) tone(c[2], next, 1.1, 0.02, 'pad');
+          next += 60 / 144 / 2; beat++;
+        }
+      }
+      async function startSynth() {
+        if (!fallbackReady) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          master = ctx.createGain();
+          master.gain.value = 0;
+          master.connect(ctx.destination);
+          fallbackReady = true;
+        }
+        await ctx.resume();
+        master.gain.setTargetAtTime(Number(vol.value) / 100 * 0.65, ctx.currentTime, 0.03);
+        next = ctx.currentTime + 0.05; beat = 0;
+        clearInterval(timer);
+        schedule();
+        timer = setInterval(schedule, 80);
+      }
+      function stopSynth() {
+        clearInterval(timer);
+        if (fallbackReady && ctx) {
+          master.gain.setTargetAtTime(0, ctx.currentTime, 0.025);
+          ctx.suspend().catch(() => {});
+        }
+      }
+      function stop() {
+        playing = false;
+        if (audioEl) {
+          audioEl.pause();
+        }
+        stopSynth();
+        btn.innerHTML = '🔇 Música';
+        btn.setAttribute('aria-pressed', 'false');
+      }
+
+      btn.addEventListener('click', async () => {
+        if (playing) return stop();
+        try {
+          playing = true;
+          btn.innerHTML = '🔊 Música';
+          btn.setAttribute('aria-pressed', 'true');
+          if (!useFallback) {
+            const el = initAudioElement();
+            el.volume = Number(vol.value) / 100;
+            await el.play();
+            btn.title = 'Música ambiente (MP3)';
+          } else {
+            await startSynth();
+            btn.title = 'Música ambiente (sintetizador de reserva)';
+          }
+        } catch (e) {
+          useFallback = true;
+          try {
+            await startSynth();
+            btn.title = 'MP3 indisponível — a usar sintetizador de reserva';
+          } catch (err) {
+            playing = false;
+            btn.innerHTML = '🔇 Música';
+            btn.setAttribute('aria-pressed', 'false');
+            btn.title = 'Áudio indisponível';
+          }
+        }
+      });
+
+      vol.addEventListener('input', () => {
+        const v = Number(vol.value) / 100;
+        if (audioEl) audioEl.volume = v;
+        if (playing && fallbackReady && ctx) master.gain.setTargetAtTime(v * 0.65, ctx.currentTime, 0.03);
+      });
+      window.addEventListener('pagehide', stop);
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateTelemetryNotice();
+      const teacherWrap = document.getElementById('teacher-mode-wrap');
+      if (teacherWrap && (TURMA_URL || USING_CUSTOM_API)) {
+        teacherWrap.classList.add('hidden');
+      }
+      if (TURMA_URL) {
+        state.turma = TURMA_URL;
+        const badge = document.getElementById('turma-badge');
+        const badgeVal = document.getElementById('turma-badge-value');
+        if (badge && badgeVal) {
+          badgeVal.textContent = TURMA_URL;
+          badge.classList.remove('hidden');
+          badge.classList.add('flex');
+        }
+        saveState();
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) recordAwayStart();
+        else recordAwayEnd();
+      });
+      window.addEventListener('blur', () => recordAwayStart());
+      window.addEventListener('focus', () => recordAwayEnd());
+      document.getElementById('gen-turma')?.addEventListener('input', updateGeneratedLink);
+      document.getElementById('gen-api')?.addEventListener('input', updateGeneratedLink);
+      document.getElementById('gen-cod')?.addEventListener('input', updateGeneratedLink);
+      setPlayMode(state.playMode);
+      setSupportMode(state.supportMode);
+      renderGifts();
+      updateTimerDisplay();
+      refreshUI();
+      startTimer();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) initSnow();
+
+      FORM_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', saveState);
+        if (el && el.tagName === 'SELECT') el.addEventListener('change', saveState);
+      });
+    });
   </script>
 </body>
 </html>
